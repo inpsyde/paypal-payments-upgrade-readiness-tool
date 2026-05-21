@@ -1,0 +1,14 @@
+{
+    "mappings": {
+        "wp-content/plugins": ".",
+        "wp-content/uploads": "./.data/uploads"
+    },
+    "phpVersion": "7.4",
+    "config": {
+        "WP_DEBUG": true,
+        "WP_DEBUG_LOG": true,
+        "SCRIPT_DEBUG": true,
+        "WP_DEBUG_DISPLAY": true
+    },
+    "core": "WordPress/WordPress#6.9"
+}

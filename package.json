@@ -1,21 +1,31 @@
 {
-    "name": "ddev-wordpress-plugin-template",
-    "version": "0.1.0",
+    "name": "paypal-payments-upgrade-readiness-tool",
+    "description": "Upgrade readiness tool for merchants upgrading from legacy PayPal integrations to WooCommerce PayPal Payments",
     "license": "GPL-2.0-or-later",
+    "version": "1.0.0",
+    "author": {
+        "name": "Syde GmbH",
+        "email": "hello@syde.com",
+        "url": "https://syde.com/"
+    },
     "engines": {
-        "node": "^18"
+        "node": "^22.0"
     },
     "devDependencies": {
-        "@wordpress/scripts": "^30.18.0",
-        "ts-loader": "^9.0.0",
-        "typescript": "^4.9.4"
+        "@wordpress/scripts": "^30.0.0",
+        "@wordpress/env": "^10.3.0"
     },
     "scripts": {
-        "build": "wp-scripts build",
-        "build:dev": "wp-scripts build --mode development",
-        "start": "wp-scripts start",
-        "lint:md": "wp-scripts lint-md-docs *.md",
-        "lint:js": "wp-scripts lint-js resources/**/*.[tj]s",
-        "lint:style": "wp-scripts lint-style resources/**/*.scss"
+        "setup": "composer install && npm ci",
+        "lint": "npm run lint:md && npm run phpcs && npm run phpstan",
+        "lint:fix": "npm run lint:md:fix && npm run phpcs:fix",
+        "lint:md": "wp-scripts lint-md-docs README.md docs/**/*.md",
+        "lint:md:fix": "wp-scripts lint-md-docs README.md docs/**/*.md -- --fix",
+        "phpcs": "vendor/bin/phpcs",
+        "phpcs:fix": "vendor/bin/phpcbf",
+        "phpstan": "vendor/bin/phpstan analyse --memory-limit=1G",
+        "tests": "vendor/bin/phpunit --coverage-text",
+        "tests:no-cov": "vendor/bin/phpunit --no-coverage",
+        "check": "npm run lint && npm run tests:no-cov"
     }
 }

@@ -1,0 +1,9 @@
+.phpunit.result.cache
+/vendor
+/node_modules
+composer.lock
+wp-translation-downloader.lock
+.composer_compiled_assets
+languages/*
+!languages/*.pot
+/assets

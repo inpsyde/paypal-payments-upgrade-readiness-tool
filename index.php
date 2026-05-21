@@ -1,33 +1,106 @@
 <?php
 
-declare(strict_types=1);
 /**
- * Plugin Name: ddev-wordpress-plugin-example
- * Plugin URI:  https://syde.com
- * Description: {DESCRIPTION}
- * Version:     {VERSION}
- * SHA:         ${GIT_SHA}
+ * @phpcs disable
+ *
+ * Plugin Name:       PayPal Payments Upgrade Readiness Tool
+ * Plugin URI:        https://syde.com
+ * Description:       Upgrade readiness tool for merchants upgrading from legacy PayPal integrations to WooCommerce PayPal Payments.
+ * Version:           1.0.0
+ * Author:            Syde GmbH
+ * Author URI:        https://syde.com/
+ * Update URI:        false
+ * License:           GPL-2.0-or-later
+ * Text Domain:       paypal-payments-upgrade-readiness-tool
+ * Domain Path:       /languages
+ * Requires Plugins:  woocommerce
  * Requires at least: 6.5
- * Requires PHP: 7.4
+ * Requires PHP:      7.4
  * WC requires at least: 8.8
- * WC tested up to: 8.8
- * Author:      Syde GmbH
- * Author URI:  https://syde.com
- * Text Domain: ddev-wordpress-plugin-example
- * Domain Path: /languages
+ * WC tested up to:   9.5
+ *
+ * @phpcs:enable
  */
-if (is_readable(dirname(__FILE__) . '/vendor/autoload.php')) {
-    include_once dirname(__FILE__) . '/vendor/autoload.php';
+
+declare(strict_types=1);
+
+namespace WooCommerce\PayPalCommerce\UpgradeReadinessTool;
+
+// phpcs:disable PSR1.Files.SideEffects
+
+use Inpsyde\Modularity\Package;
+use Inpsyde\Modularity\Properties\PluginProperties;
+use Throwable;
+
+/**
+ * Display an error message in the WP admin.
+ */
+function errorNotice(string $message): void
+{
+    add_action(
+        'all_admin_notices',
+        static function () use ($message) {
+            $class = 'notice notice-error';
+            printf(
+                '<div class="%1$s"><p>%2$s</p></div>',
+                esc_attr($class),
+                wp_kses_post($message)
+            );
+        }
+    );
 }
-$client = new \Inpsyde\Vendor\GuzzleHttp\Client();
-add_action('rest_api_init', function () {
-    register_rest_route('inpsyde', 'example', [
-        'method' => 'GET',
-        'callback' => function () {
-            return ['hello' => __('world', 'ddev-wordpress-plugin-example')];
-        },
-        'permission_callback' => '__return_true',
-    ]);
-});
 
+/**
+ * Handle any exception that might occur during plugin setup.
+ */
+function handleException(Throwable $throwable): void
+{
+    do_action('inpsyde.paypal-payments-upgrade-readiness-tool.critical', $throwable);
 
+    errorNotice(
+        sprintf(
+            '<strong>Error:</strong> %s <br><pre>%s</pre>',
+            $throwable->getMessage(),
+            $throwable->getTraceAsString()
+        )
+    );
+}
+
+/**
+ * Provide the plugin instance.
+ *
+ * @link https://github.com/inpsyde/modularity#access-from-external
+ */
+function plugin(): Package
+{
+    static $package;
+    if (!$package) {
+        $properties = PluginProperties::new(__FILE__);
+        $package = Package::new($properties);
+    }
+
+    return $package;
+}
+
+/**
+ * Initialize the plugin.
+ *
+ * @throws Throwable
+ */
+function initialize(): void
+{
+    try {
+        if (is_readable(__DIR__ . '/vendor/autoload.php')) {
+            /** @noinspection PhpIncludeInspection */
+            include_once __DIR__ . '/vendor/autoload.php';
+        }
+
+        plugin()
+            ->addModule(new UpgradeReadinessToolModule())
+            ->boot();
+    } catch (Throwable $throwable) {
+        handleException($throwable);
+    }
+}
+
+add_action('plugins_loaded', __NAMESPACE__ . '\\initialize');

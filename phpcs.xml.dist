@@ -1,19 +1,31 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0"?>
 <ruleset>
-<!--    <file>./src/</file>-->
-<!--    <file>./modules.local</file>-->
-    <file>./tests/</file>
-
-    <arg value="sp"/>
     <arg name="colors"/>
-    <config name="testVersion" value="7.2-"/>
-    <config name="text_domain" value="payoneer-for-woocommerce"/>
-    <config name="ignore_warnings_on_exit" value="1"/>
-
-    <rule ref="Inpsyde">
+    <arg value="sp"/>
+    <rule ref="Syde-Extra"/>
+    <rule ref="Syde.ControlStructures.DisallowElse">
+        <exclude-pattern>*/templates/*</exclude-pattern>
     </rule>
-
+    <rule ref="Syde-Templates">
+        <include-pattern>*/templates/*</include-pattern>
+    </rule>
+    <rule ref="Syde.Functions.FunctionLength">
+        <exclude-pattern>*/tests/*</exclude-pattern>
+    </rule>
+    <rule ref="SlevomatCodingStandard.Files.TypeNameMatchesFileName">
+        <properties>
+            <property name="rootNamespaces" type="array">
+                <element key="src" value="WooCommerce\PayPalCommerce\UpgradeReadinessTool"/>
+                <element key="tests/phpunit/src" value="WooCommerce\PayPalCommerce\UpgradeReadinessTool\Tests"/>
+                <element key="tests/phpunit/Unit" value="WooCommerce\PayPalCommerce\UpgradeReadinessTool\Tests\Unit"/>
+                <element key="tests/phpunit/Functional" value="WooCommerce\PayPalCommerce\UpgradeReadinessTool\Tests\Functional"/>
+            </property>
+        </properties>
+    </rule>
     <exclude-pattern>*/vendor/*</exclude-pattern>
-    <exclude-pattern>*/tests/*</exclude-pattern>
-    <exclude-pattern>*/node_modules/*</exclude-pattern>
+    <config name="testVersion" value="7.4-"/>
+    <config name="text_domain" value="paypal-payments-upgrade-readiness-tool"/>
+    <file>./src</file>
+    <file>./index.php</file>
+    <file>./tests</file>
 </ruleset>

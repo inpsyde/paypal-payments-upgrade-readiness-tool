@@ -14,8 +14,7 @@ shopt -s histappend
 
 export PS1="\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$\[$(tput sgr0)\] "
 
-export PHP_IDE_CONFIG='serverName=etrapi.localhost'
-#export XDEBUG_CONFIG="mode=debug client_host=127.0.0.1 client_port=9003 start_with_request=yes"
+export PHP_IDE_CONFIG='serverName=wc-pp-upgrade.ddev.site'
 
 alias ls='ls --group-directories-first'
 alias cp='cp -aiv'
@@ -37,3 +36,10 @@ fi
 
 cd "${DDEV_DOCROOT}"
 
+ngrok-url(){
+    curl -s localhost:4040/api/tunnels | jq -r .tunnels[0].public_url | awk -F'^http[s]?://' '{print $2}'
+}
+
+wp-replace(){
+    wp search-replace "${1}" "${2}" --network --precise --recurse-objects --verbose
+}

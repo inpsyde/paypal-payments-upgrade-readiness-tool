@@ -16,6 +16,7 @@
         "@wordpress/env": "^10.3.0"
     },
     "scripts": {
+        "build": "echo 'TODO: No build assets yet - will be updated once frontend assets are added'",
         "setup": "composer install && npm ci",
         "lint": "npm run lint:md && npm run phpcs && npm run phpstan",
         "lint:fix": "npm run lint:md:fix && npm run phpcs:fix",

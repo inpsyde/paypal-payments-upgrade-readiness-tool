@@ -6,6 +6,9 @@ namespace WooCommerce\PayPalCommerce\UpgradeReadinessTool;
 
 use Inpsyde\Modularity\Module\ModuleClassNameIdTrait;
 use Inpsyde\Modularity\Module\ServiceModule;
+use Inpsyde\Modularity\Package;
+use Inpsyde\Modularity\Properties\PluginProperties;
+use Psr\Container\ContainerInterface;
 
 class UpgradeReadinessToolModule implements ServiceModule
 {
@@ -13,6 +16,13 @@ class UpgradeReadinessToolModule implements ServiceModule
 
     public function services(): array
     {
-        return [];
+        return [
+            'paypal-ppcp-upgrade.plugin-basename' =>
+                static function (ContainerInterface $c): string {
+                    $properties = $c->get(Package::PROPERTIES);
+                    assert($properties instanceof PluginProperties);
+                    return plugin_basename($properties->pluginMainFile());
+                },
+        ];
     }
 }

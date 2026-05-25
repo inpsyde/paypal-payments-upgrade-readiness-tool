@@ -26,5 +26,12 @@ return array(
     'Psr\\Container\\ContainerExceptionInterface' => $vendorDir . '/psr/container/src/ContainerExceptionInterface.php',
     'Psr\\Container\\ContainerInterface' => $vendorDir . '/psr/container/src/ContainerInterface.php',
     'Psr\\Container\\NotFoundExceptionInterface' => $vendorDir . '/psr/container/src/NotFoundExceptionInterface.php',
+    'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Admin\\AdminModule' => $baseDir . '/src/Admin/AdminModule.php',
+    'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Admin\\ToolsPage' => $baseDir . '/src/Admin/src/ToolsPage.php',
+    'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Environment\\CompatibilityChecker' => $baseDir . '/src/Environment/src/CompatibilityChecker.php',
+    'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Environment\\CompatibilityResult' => $baseDir . '/src/Environment/src/CompatibilityResult.php',
+    'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Environment\\EnvironmentModule' => $baseDir . '/src/Environment/EnvironmentModule.php',
+    'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Environment\\EnvironmentReader' => $baseDir . '/src/Environment/src/EnvironmentReader.php',
+    'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Environment\\RequirementsConfig' => $baseDir . '/src/Environment/src/RequirementsConfig.php',
     'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\UpgradeReadinessToolModule' => $baseDir . '/src/UpgradeReadinessToolModule.php',
 );

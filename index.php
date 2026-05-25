@@ -33,6 +33,7 @@ use Inpsyde\Modularity\Properties\PluginProperties;
 use Throwable;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\AdminModule;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Environment\EnvironmentModule;
+use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\IntegrationModule;
 
 /**
  * Display an error message in the WP admin.
@@ -100,6 +101,7 @@ function initialize(): void
         plugin()
             ->addModule(new UpgradeReadinessToolModule())
             ->addModule(new EnvironmentModule())
+            ->addModule(new IntegrationModule())
             ->addModule(new AdminModule())
             ->boot();
     } catch (Throwable $throwable) {

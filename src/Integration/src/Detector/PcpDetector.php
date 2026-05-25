@@ -1,0 +1,41 @@
+<?php
+
+declare(strict_types=1);
+
+namespace WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Detector;
+
+use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\DetectedIntegration;
+use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\IntegrationConfig;
+
+class PcpDetector implements IntegrationDetectorInterface
+{
+    private bool $active;
+
+    public function __construct(bool $active)
+    {
+        $this->active = $active;
+    }
+
+    public static function create(): self
+    {
+        if (!class_exists('WooCommerce\PayPalCommerce\PluginModule')) {
+            return new self(false);
+        }
+
+        $version = (string) get_option('woocommerce-ppcp-version', '');
+        $active = $version !== ''
+            && version_compare($version, IntegrationConfig::outdatedPcpBefore(), '<');
+
+        return new self($active);
+    }
+
+    public function isActive(): bool
+    {
+        return $this->active;
+    }
+
+    public function integrationKey(): string
+    {
+        return DetectedIntegration::OUTDATED_PCP;
+    }
+}

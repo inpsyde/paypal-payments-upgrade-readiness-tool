@@ -5,7 +5,7 @@
  *
  * Plugin Name:       PayPal Payments Upgrade Readiness Tool
  * Plugin URI:        https://syde.com
- * Description:       Upgrade readiness tool for merchants upgrading from legacy PayPal integrations to WooCommerce PayPal Payments.
+ * Description:       Guides merchants upgrading from legacy PayPal to WooCommerce PayPal Payments.
  * Version:           1.0.0
  * Author:            Syde GmbH
  * Author URI:        https://syde.com/
@@ -31,6 +31,8 @@ namespace WooCommerce\PayPalCommerce\UpgradeReadinessTool;
 use Inpsyde\Modularity\Package;
 use Inpsyde\Modularity\Properties\PluginProperties;
 use Throwable;
+use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\AdminModule;
+use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Environment\EnvironmentModule;
 
 /**
  * Display an error message in the WP admin.
@@ -97,6 +99,8 @@ function initialize(): void
 
         plugin()
             ->addModule(new UpgradeReadinessToolModule())
+            ->addModule(new EnvironmentModule())
+            ->addModule(new AdminModule())
             ->boot();
     } catch (Throwable $throwable) {
         handleException($throwable);

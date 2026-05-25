@@ -9,7 +9,7 @@ We want a reproducible local env mirroring production (nginx-fpm, MariaDB) with 
 `.ddev/config.yaml`:
 
 - Project: `wc-pp-upgrade` → `https://wc-pp-upgrade.ddev.site`.
-- Stack: nginx-fpm, PHP 7.4, Node 22, MariaDB 11.8.
+- Stack: nginx-fpm, PHP 8.1, Node 22, MariaDB 11.8.
 - Docroot: `.ddev/wordpress`; plugin mounted via `.ddev/docker-compose.wp-plugin.yaml`.
 - Post-start hook runs `.ddev/commands/setup.sh` — downloads WP, installs core, activates WC + WCPP.
 - Xdebug off by default (`ddev xdebug on` to toggle).

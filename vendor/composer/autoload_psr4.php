@@ -6,6 +6,7 @@ $vendorDir = dirname(__DIR__);
 $baseDir = dirname($vendorDir);
 
 return array(
+    'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Integration\\' => array($baseDir . '/src/Integration/src', $baseDir . '/src/Integration'),
     'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Environment\\' => array($baseDir . '/src/Environment/src', $baseDir . '/src/Environment'),
     'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Admin\\' => array($baseDir . '/src/Admin/src', $baseDir . '/src/Admin'),
     'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\' => array($baseDir . '/src'),

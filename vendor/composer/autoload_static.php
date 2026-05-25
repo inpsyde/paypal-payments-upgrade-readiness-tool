@@ -9,6 +9,7 @@ class ComposerStaticInit75f10578b5e94bb1446431d11f83f119
     public static $prefixLengthsPsr4 = array (
         'W' =>
         array (
+            'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Integration\\' => 60,
             'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Environment\\' => 60,
             'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Admin\\' => 54,
             'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\' => 48,
@@ -24,6 +25,11 @@ class ComposerStaticInit75f10578b5e94bb1446431d11f83f119
     );
 
     public static $prefixDirsPsr4 = array (
+        'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Integration\\' =>
+        array (
+            0 => __DIR__ . '/../..' . '/src/Integration/src',
+            1 => __DIR__ . '/../..' . '/src/Integration',
+        ),
         'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Environment\\' =>
         array (
             0 => __DIR__ . '/../..' . '/src/Environment/src',
@@ -76,6 +82,18 @@ class ComposerStaticInit75f10578b5e94bb1446431d11f83f119
         'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Environment\\EnvironmentModule' => __DIR__ . '/../..' . '/src/Environment/EnvironmentModule.php',
         'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Environment\\EnvironmentReader' => __DIR__ . '/../..' . '/src/Environment/src/EnvironmentReader.php',
         'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Environment\\RequirementsConfig' => __DIR__ . '/../..' . '/src/Environment/src/RequirementsConfig.php',
+        'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Integration\\DetectedIntegration' => __DIR__ . '/../..' . '/src/Integration/src/DetectedIntegration.php',
+        'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Integration\\DetectionResult' => __DIR__ . '/../..' . '/src/Integration/src/DetectionResult.php',
+        'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Integration\\Detector\\IntegrationDetectorInterface' => __DIR__ . '/../..' . '/src/Integration/src/Detector/IntegrationDetectorInterface.php',
+        'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Integration\\Detector\\PayPalProDetector' => __DIR__ . '/../..' . '/src/Integration/src/Detector/PayPalProDetector.php',
+        'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Integration\\Detector\\PcpDetector' => __DIR__ . '/../..' . '/src/Integration/src/Detector/PcpDetector.php',
+        'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Integration\\Detector\\PpecDetector' => __DIR__ . '/../..' . '/src/Integration/src/Detector/PpecDetector.php',
+        'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Integration\\Detector\\WpsDetector' => __DIR__ . '/../..' . '/src/Integration/src/Detector/WpsDetector.php',
+        'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Integration\\IntegrationConfig' => __DIR__ . '/../..' . '/src/Integration/src/IntegrationConfig.php',
+        'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Integration\\IntegrationModule' => __DIR__ . '/../..' . '/src/Integration/IntegrationModule.php',
+        'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Integration\\LegacyIntegrationDetector' => __DIR__ . '/../..' . '/src/Integration/src/LegacyIntegrationDetector.php',
+        'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Integration\\Scenario' => __DIR__ . '/../..' . '/src/Integration/src/Scenario.php',
+        'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Integration\\ScenarioResolver' => __DIR__ . '/../..' . '/src/Integration/src/ScenarioResolver.php',
         'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\UpgradeReadinessToolModule' => __DIR__ . '/../..' . '/src/UpgradeReadinessToolModule.php',
     );
 

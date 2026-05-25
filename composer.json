@@ -37,7 +37,9 @@
     },
     "autoload": {
         "psr-4": {
-            "WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\": "src/"
+            "WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\": "src/",
+            "WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Admin\\": ["src/Admin/src/", "src/Admin/"],
+            "WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Environment\\": ["src/Environment/src/", "src/Environment/"]
         }
     },
     "autoload-dev": {

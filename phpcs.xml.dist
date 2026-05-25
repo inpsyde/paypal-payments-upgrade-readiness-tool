@@ -16,6 +16,8 @@
         <properties>
             <property name="rootNamespaces" type="array">
                 <element key="src" value="WooCommerce\PayPalCommerce\UpgradeReadinessTool"/>
+                <element key="src/Admin/src" value="WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin"/>
+                <element key="src/Environment/src" value="WooCommerce\PayPalCommerce\UpgradeReadinessTool\Environment"/>
                 <element key="tests/phpunit/src" value="WooCommerce\PayPalCommerce\UpgradeReadinessTool\Tests"/>
                 <element key="tests/phpunit/Unit" value="WooCommerce\PayPalCommerce\UpgradeReadinessTool\Tests\Unit"/>
                 <element key="tests/phpunit/Functional" value="WooCommerce\PayPalCommerce\UpgradeReadinessTool\Tests\Functional"/>

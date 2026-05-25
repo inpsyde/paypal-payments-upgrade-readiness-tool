@@ -9,6 +9,8 @@ use Inpsyde\Modularity\Module\ModuleClassNameIdTrait;
 use Inpsyde\Modularity\Module\ServiceModule;
 use Psr\Container\ContainerInterface;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Environment\CompatibilityChecker;
+use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\LegacyIntegrationDetector;
+use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\ScenarioResolver;
 
 class AdminModule implements ServiceModule, ExecutableModule
 {
@@ -20,7 +22,14 @@ class AdminModule implements ServiceModule, ExecutableModule
             ToolsPage::class => static function (ContainerInterface $c): ToolsPage {
                 $checker = $c->get(CompatibilityChecker::class);
                 assert($checker instanceof CompatibilityChecker);
-                return new ToolsPage($checker);
+
+                $detector = $c->get(LegacyIntegrationDetector::class);
+                assert($detector instanceof LegacyIntegrationDetector);
+
+                $resolver = $c->get(ScenarioResolver::class);
+                assert($resolver instanceof ScenarioResolver);
+
+                return new ToolsPage($checker, $detector, $resolver);
             },
         ];
     }

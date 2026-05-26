@@ -19,7 +19,7 @@ class OnboardedPcpDetector implements IntegrationDetectorInterface
 
     public static function create(): self
     {
-        if (!class_exists('WooCommerce\PayPalCommerce\PluginModule')) {
+        if (!file_exists(WP_PLUGIN_DIR . '/' . IntegrationConfig::pcpPluginFile())) {
             return new self(false);
         }
 

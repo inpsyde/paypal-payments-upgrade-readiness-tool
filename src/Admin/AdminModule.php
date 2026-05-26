@@ -8,6 +8,12 @@ use Inpsyde\Modularity\Module\ExecutableModule;
 use Inpsyde\Modularity\Module\ModuleClassNameIdTrait;
 use Inpsyde\Modularity\Module\ServiceModule;
 use Psr\Container\ContainerInterface;
+use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Installer\InstallController;
+use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Installer\PluginInstaller;
+use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Section\CtaSection;
+use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Section\EnvironmentSection;
+use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Section\IntegrationSection;
+use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Section\ToolsPage;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Environment\CompatibilityChecker;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\LegacyIntegrationDetector;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\ScenarioResolver;
@@ -22,17 +28,31 @@ class AdminModule implements ServiceModule, ExecutableModule
             EnvironmentSection::class => static function (ContainerInterface $c): EnvironmentSection {
                 return new EnvironmentSection($c->get(CompatibilityChecker::class));
             },
-            IntegrationSection::class => static function (ContainerInterface $c): IntegrationSection {
-                return new IntegrationSection(
-                    $c->get(LegacyIntegrationDetector::class),
-                    $c->get(ScenarioResolver::class),
-                    $c->get(EnvironmentSection::class)
-                );
+            CtaSection::class => static function (ContainerInterface $c): CtaSection {
+                return new CtaSection($c->get(EnvironmentSection::class));
+            },
+            IntegrationSection::class => static function (): IntegrationSection {
+                return new IntegrationSection();
+            },
+            PluginInstaller::class => static function (): PluginInstaller {
+                require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
+                require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
+                require_once ABSPATH . 'wp-admin/includes/plugin.php';
+                require_once ABSPATH . 'wp-admin/includes/file.php';
+                require_once ABSPATH . 'wp-admin/includes/misc.php';
+
+                return new PluginInstaller(new \Plugin_Upgrader(new \WP_Ajax_Upgrader_Skin()));
+            },
+            InstallController::class => static function (ContainerInterface $c): InstallController {
+                return new InstallController($c->get(PluginInstaller::class));
             },
             ToolsPage::class => static function (ContainerInterface $c): ToolsPage {
                 return new ToolsPage(
+                    $c->get(LegacyIntegrationDetector::class),
+                    $c->get(ScenarioResolver::class),
                     $c->get(EnvironmentSection::class),
-                    $c->get(IntegrationSection::class)
+                    $c->get(IntegrationSection::class),
+                    $c->get(CtaSection::class)
                 );
             },
         ];
@@ -45,6 +65,9 @@ class AdminModule implements ServiceModule, ExecutableModule
 
         $basename = $container->get('paypal-ppcp-upgrade.plugin-basename');
         assert(is_string($basename));
+
+        $controller = $container->get(InstallController::class);
+        assert($controller instanceof InstallController);
 
         /**
          * Registers the "PayPal Upgrade Readiness" entry under WP Admin → Tools.
@@ -63,6 +86,16 @@ class AdminModule implements ServiceModule, ExecutableModule
                 return array_merge(['settings' => $link], $links);
             }
         );
+
+        /**
+         * Handles the one-click PCP install form submission.
+         */
+        add_action('admin_post_paypal_ppcp_install', [$controller, 'handleInstall']);
+
+        /**
+         * Handles the one-click PCP update form submission.
+         */
+        add_action('admin_post_paypal_ppcp_update', [$controller, 'handleUpdate']);
 
         return true;
     }

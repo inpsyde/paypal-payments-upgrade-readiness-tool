@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace WooCommerce\PayPalCommerce\UpgradeReadinessTool\Tests\Unit\Admin;
 
 use Mockery;
-use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\EnvironmentSection;
+use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Section\EnvironmentSection;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Environment\CompatibilityChecker;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Environment\CompatibilityResult;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Tests\AbstractTestCase;

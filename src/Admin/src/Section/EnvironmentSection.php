@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin;
+namespace WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Section;
 
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Environment\CompatibilityChecker;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Environment\CompatibilityResult;

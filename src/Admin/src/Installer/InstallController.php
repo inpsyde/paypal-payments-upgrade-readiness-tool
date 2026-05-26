@@ -28,10 +28,10 @@ class InstallController
             );
         }
 
-        $base = admin_url('tools.php?page=paypal-ppcp-upgrade-readiness');
         $action = $this->installer->install() ? 'installed' : 'install_failed';
+        set_transient('ppcp_upgrade_result_' . get_current_user_id(), $action, 60);
 
-        wp_safe_redirect($base . '&ppcp_action=' . $action);
+        wp_safe_redirect(admin_url('tools.php?page=paypal-ppcp-upgrade-readiness'));
         exit;
     }
 
@@ -50,10 +50,10 @@ class InstallController
             );
         }
 
-        $base = admin_url('tools.php?page=paypal-ppcp-upgrade-readiness');
         $action = $this->installer->update() ? 'updated' : 'update_failed';
+        set_transient('ppcp_upgrade_result_' . get_current_user_id(), $action, 60);
 
-        wp_safe_redirect($base . '&ppcp_action=' . $action);
+        wp_safe_redirect(admin_url('tools.php?page=paypal-ppcp-upgrade-readiness'));
         exit;
     }
 }

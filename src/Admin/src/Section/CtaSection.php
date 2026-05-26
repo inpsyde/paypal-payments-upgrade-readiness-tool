@@ -17,8 +17,11 @@ class CtaSection
 
     public function render(string $scenario): void
     {
-        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-        $action = sanitize_key(isset($_GET['ppcp_action']) ? (string) $_GET['ppcp_action'] : '');
+        $transientKey = 'ppcp_upgrade_result_' . get_current_user_id();
+        $action = (string) get_transient($transientKey);
+        if ($action !== '') {
+            delete_transient($transientKey);
+        }
 
         if (in_array($action, ['installed', 'updated', 'install_failed', 'update_failed'], true)) {
             $this->renderActionResult($action);

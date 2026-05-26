@@ -11,4 +11,9 @@ class IntegrationConfig
         // TODO: confirm the minimum acceptable PCP version with the team.
         return '2.9.0';
     }
+
+    public static function pcpPluginFile(): string
+    {
+        return 'woocommerce-paypal-payments/woocommerce-paypal-payments.php';
+    }
 }

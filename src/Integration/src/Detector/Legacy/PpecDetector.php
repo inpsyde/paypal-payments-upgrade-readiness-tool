@@ -2,11 +2,12 @@
 
 declare(strict_types=1);
 
-namespace WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Detector;
+namespace WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Detector\Legacy;
 
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\DetectedIntegration;
+use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Detector\IntegrationDetectorInterface;
 
-class PayPalProDetector implements IntegrationDetectorInterface
+class PpecDetector implements IntegrationDetectorInterface
 {
     private bool $active;
 
@@ -17,7 +18,7 @@ class PayPalProDetector implements IntegrationDetectorInterface
 
     public static function create(): self
     {
-        return new self(class_exists('WC_Paypal_Pro'));
+        return new self(function_exists('wc_gateway_ppec'));
     }
 
     public function isActive(): bool
@@ -27,6 +28,6 @@ class PayPalProDetector implements IntegrationDetectorInterface
 
     public function integrationKey(): string
     {
-        return DetectedIntegration::PAYPAL_PRO;
+        return DetectedIntegration::PPEC;
     }
 }

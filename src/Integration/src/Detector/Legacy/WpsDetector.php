@@ -2,9 +2,10 @@
 
 declare(strict_types=1);
 
-namespace WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Detector;
+namespace WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Detector\Legacy;
 
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\DetectedIntegration;
+use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Detector\IntegrationDetectorInterface;
 
 class WpsDetector implements IntegrationDetectorInterface
 {

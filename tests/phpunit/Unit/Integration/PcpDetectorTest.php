@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace WooCommerce\PayPalCommerce\UpgradeReadinessTool\Tests\Unit\Integration;
 
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\DetectedIntegration;
-use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Detector\PcpDetector;
+use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Detector\Pcp\PcpDetector;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Tests\AbstractTestCase;
 
 class PcpDetectorTest extends AbstractTestCase

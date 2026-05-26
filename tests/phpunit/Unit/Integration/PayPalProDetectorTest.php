@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace WooCommerce\PayPalCommerce\UpgradeReadinessTool\Tests\Unit\Integration;
 
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\DetectedIntegration;
-use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Detector\PayPalProDetector;
+use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Detector\Legacy\PayPalProDetector;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Tests\AbstractTestCase;
 
 class PayPalProDetectorTest extends AbstractTestCase

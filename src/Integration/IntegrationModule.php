@@ -6,12 +6,12 @@ namespace WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration;
 
 use Inpsyde\Modularity\Module\ModuleClassNameIdTrait;
 use Inpsyde\Modularity\Module\ServiceModule;
-use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Detector\PayPalProDetector;
-use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Detector\PcpDetector;
+use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Detector\Legacy\PayPalProDetector;
+use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Detector\Legacy\PpecDetector;
+use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Detector\Legacy\WpsDetector;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Detector\Pcp\CurrentPcpDetector;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Detector\Pcp\OnboardedPcpDetector;
-use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Detector\PpecDetector;
-use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Detector\WpsDetector;
+use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Detector\Pcp\PcpDetector;
 
 class IntegrationModule implements ServiceModule
 {

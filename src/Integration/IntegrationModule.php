@@ -8,6 +8,8 @@ use Inpsyde\Modularity\Module\ModuleClassNameIdTrait;
 use Inpsyde\Modularity\Module\ServiceModule;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Detector\PayPalProDetector;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Detector\PcpDetector;
+use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Detector\Pcp\CurrentPcpDetector;
+use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Detector\Pcp\OnboardedPcpDetector;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Detector\PpecDetector;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Detector\WpsDetector;
 
@@ -24,6 +26,8 @@ class IntegrationModule implements ServiceModule
                     PpecDetector::create(),
                     PayPalProDetector::create(),
                     PcpDetector::create(),
+                    CurrentPcpDetector::create(),
+                    OnboardedPcpDetector::create(),
                 ]);
             },
 

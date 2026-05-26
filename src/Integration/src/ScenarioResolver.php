@@ -12,6 +12,14 @@ class ScenarioResolver
             return Scenario::UPDATE;
         }
 
+        if ($result->has(DetectedIntegration::ONBOARDED_PCP)) {
+            return Scenario::ONBOARDED;
+        }
+
+        if ($result->has(DetectedIntegration::CURRENT_PCP)) {
+            return Scenario::NEEDS_ONBOARDING;
+        }
+
         return Scenario::INSTALL;
     }
 }

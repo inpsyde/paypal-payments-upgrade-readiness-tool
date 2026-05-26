@@ -40,6 +40,14 @@ class ScenarioResolverTest extends AbstractTestCase
                 DetectedIntegration::WPS,
                 DetectedIntegration::OUTDATED_PCP,
             ],],
+            'outdated PCP takes priority over current PCP' => [[
+                DetectedIntegration::OUTDATED_PCP,
+                DetectedIntegration::CURRENT_PCP,
+            ],],
+            'outdated PCP takes priority over onboarded PCP' => [[
+                DetectedIntegration::OUTDATED_PCP,
+                DetectedIntegration::ONBOARDED_PCP,
+            ],],
         ];
     }
 
@@ -75,4 +83,65 @@ class ScenarioResolverTest extends AbstractTestCase
         ];
     }
 
+    /**
+     * GIVEN a detection result containing ONBOARDED_PCP but not OUTDATED_PCP
+     * WHEN the scenario is resolved
+     * THEN Scenario ONBOARDED is returned because the merchant is already onboarded to PCP
+     *
+     * @dataProvider scenarioOnboardedProvider
+     * @param list<string> $integrations
+     */
+    public function testResolveReturnsScenarioOnboardedWhenOnboardedPcpPresent(array $integrations): void
+    {
+        $result = new DetectionResult($integrations);
+
+        $scenario = (new ScenarioResolver())->resolve($result);
+
+        $this->assertSame(Scenario::ONBOARDED, $scenario);
+    }
+
+    /**
+     * @return array<string, array{array<int, string>}>
+     */
+    public function scenarioOnboardedProvider(): array
+    {
+        return [
+            'onboarded PCP only' => [[DetectedIntegration::ONBOARDED_PCP]],
+            'onboarded PCP alongside current PCP' => [[
+                DetectedIntegration::ONBOARDED_PCP,
+                DetectedIntegration::CURRENT_PCP,
+            ],],
+        ];
+    }
+
+    /**
+     * GIVEN a detection result containing CURRENT_PCP but not OUTDATED_PCP
+     * WHEN the scenario is resolved
+     * THEN Scenario NEEDS_ONBOARDING is returned because the merchant already has a current PCP
+     *
+     * @dataProvider scenarioNeedsOnboardingProvider
+     * @param list<string> $integrations
+     */
+    public function testResolveReturnsScenarioNeedsOnboardingWhenCurrentPcpPresent(array $integrations): void
+    {
+        $result = new DetectionResult($integrations);
+
+        $scenario = (new ScenarioResolver())->resolve($result);
+
+        $this->assertSame(Scenario::NEEDS_ONBOARDING, $scenario);
+    }
+
+    /**
+     * @return array<string, array{array<int, string>}>
+     */
+    public function scenarioNeedsOnboardingProvider(): array
+    {
+        return [
+            'current PCP only' => [[DetectedIntegration::CURRENT_PCP]],
+            'current PCP alongside legacy WPS' => [[
+                DetectedIntegration::WPS,
+                DetectedIntegration::CURRENT_PCP,
+            ],],
+        ];
+    }
 }

@@ -21,6 +21,7 @@
                 <element key="src/Environment/src" value="WooCommerce\PayPalCommerce\UpgradeReadinessTool\Environment"/>
                 <element key="src/Integration/src" value="WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration"/>
                 <element key="src/Integration/src/Detector" value="WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Detector"/>
+                <element key="src/Integration/src/Detector/Pcp" value="WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Detector\Pcp"/>
                 <element key="tests/phpunit/src" value="WooCommerce\PayPalCommerce\UpgradeReadinessTool\Tests"/>
                 <element key="tests/phpunit/Unit" value="WooCommerce\PayPalCommerce\UpgradeReadinessTool\Tests\Unit"/>
                 <element key="tests/phpunit/Functional" value="WooCommerce\PayPalCommerce\UpgradeReadinessTool\Tests\Functional"/>

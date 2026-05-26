@@ -19,17 +19,21 @@ class AdminModule implements ServiceModule, ExecutableModule
     public function services(): array
     {
         return [
+            EnvironmentSection::class => static function (ContainerInterface $c): EnvironmentSection {
+                return new EnvironmentSection($c->get(CompatibilityChecker::class));
+            },
+            IntegrationSection::class => static function (ContainerInterface $c): IntegrationSection {
+                return new IntegrationSection(
+                    $c->get(LegacyIntegrationDetector::class),
+                    $c->get(ScenarioResolver::class),
+                    $c->get(EnvironmentSection::class)
+                );
+            },
             ToolsPage::class => static function (ContainerInterface $c): ToolsPage {
-                $checker = $c->get(CompatibilityChecker::class);
-                assert($checker instanceof CompatibilityChecker);
-
-                $detector = $c->get(LegacyIntegrationDetector::class);
-                assert($detector instanceof LegacyIntegrationDetector);
-
-                $resolver = $c->get(ScenarioResolver::class);
-                assert($resolver instanceof ScenarioResolver);
-
-                return new ToolsPage($checker, $detector, $resolver);
+                return new ToolsPage(
+                    $c->get(EnvironmentSection::class),
+                    $c->get(IntegrationSection::class)
+                );
             },
         ];
     }

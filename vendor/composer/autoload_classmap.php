@@ -27,6 +27,8 @@ return array(
     'Psr\\Container\\ContainerInterface' => $vendorDir . '/psr/container/src/ContainerInterface.php',
     'Psr\\Container\\NotFoundExceptionInterface' => $vendorDir . '/psr/container/src/NotFoundExceptionInterface.php',
     'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Admin\\AdminModule' => $baseDir . '/src/Admin/AdminModule.php',
+    'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Admin\\EnvironmentSection' => $baseDir . '/src/Admin/src/EnvironmentSection.php',
+    'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Admin\\IntegrationSection' => $baseDir . '/src/Admin/src/IntegrationSection.php',
     'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Admin\\ToolsPage' => $baseDir . '/src/Admin/src/ToolsPage.php',
     'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Environment\\CompatibilityChecker' => $baseDir . '/src/Environment/src/CompatibilityChecker.php',
     'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Environment\\CompatibilityResult' => $baseDir . '/src/Environment/src/CompatibilityResult.php',

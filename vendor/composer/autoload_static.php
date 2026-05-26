@@ -76,6 +76,8 @@ class ComposerStaticInit75f10578b5e94bb1446431d11f83f119
         'Psr\\Container\\ContainerInterface' => __DIR__ . '/..' . '/psr/container/src/ContainerInterface.php',
         'Psr\\Container\\NotFoundExceptionInterface' => __DIR__ . '/..' . '/psr/container/src/NotFoundExceptionInterface.php',
         'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Admin\\AdminModule' => __DIR__ . '/../..' . '/src/Admin/AdminModule.php',
+        'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Admin\\EnvironmentSection' => __DIR__ . '/../..' . '/src/Admin/src/EnvironmentSection.php',
+        'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Admin\\IntegrationSection' => __DIR__ . '/../..' . '/src/Admin/src/IntegrationSection.php',
         'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Admin\\ToolsPage' => __DIR__ . '/../..' . '/src/Admin/src/ToolsPage.php',
         'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Environment\\CompatibilityChecker' => __DIR__ . '/../..' . '/src/Environment/src/CompatibilityChecker.php',
         'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Environment\\CompatibilityResult' => __DIR__ . '/../..' . '/src/Environment/src/CompatibilityResult.php',

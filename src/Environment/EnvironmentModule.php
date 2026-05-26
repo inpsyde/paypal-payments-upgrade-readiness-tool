@@ -18,9 +18,7 @@ class EnvironmentModule implements ServiceModule
             EnvironmentReader::class => static fn (): EnvironmentReader => new EnvironmentReader(),
 
             CompatibilityChecker::class => static function (ContainerInterface $c): CompatibilityChecker {
-                $reader = $c->get(EnvironmentReader::class);
-                assert($reader instanceof EnvironmentReader);
-                return new CompatibilityChecker($reader);
+                return new CompatibilityChecker($c->get(EnvironmentReader::class));
             },
         ];
     }

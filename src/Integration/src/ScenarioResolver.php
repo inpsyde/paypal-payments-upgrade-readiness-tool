@@ -9,9 +9,9 @@ class ScenarioResolver
     public function resolve(DetectionResult $result): string
     {
         if ($result->has(DetectedIntegration::OUTDATED_PCP)) {
-            return Scenario::B;
+            return Scenario::UPDATE;
         }
 
-        return Scenario::A;
+        return Scenario::INSTALL;
     }
 }

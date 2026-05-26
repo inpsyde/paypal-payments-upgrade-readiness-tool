@@ -15,24 +15,24 @@ class ScenarioResolverTest extends AbstractTestCase
     /**
      * GIVEN a detection result containing OUTDATED_PCP
      * WHEN the scenario is resolved
-     * THEN Scenario B is returned because an outdated PCP installation requires upgrade guidance
+     * THEN Scenario UPDATE is returned because an outdated PCP installation requires upgrade
      *
-     * @dataProvider scenarioBProvider
+     * @dataProvider scenarioUpdateProvider
      * @param list<string> $integrations
      */
-    public function testResolveReturnsScenarioBWhenOutdatedPcpPresent(array $integrations): void
+    public function testResolveReturnsScenarioUpdateWhenOutdatedPcpPresent(array $integrations): void
     {
         $result = new DetectionResult($integrations);
 
         $scenario = (new ScenarioResolver())->resolve($result);
 
-        $this->assertSame(Scenario::B, $scenario);
+        $this->assertSame(Scenario::UPDATE, $scenario);
     }
 
     /**
      * @return array<string, array{array<int, string>}>
      */
-    public function scenarioBProvider(): array
+    public function scenarioUpdateProvider(): array
     {
         return [
             'outdated PCP only' => [[DetectedIntegration::OUTDATED_PCP]],
@@ -46,24 +46,24 @@ class ScenarioResolverTest extends AbstractTestCase
     /**
      * GIVEN a detection result that does not contain OUTDATED_PCP
      * WHEN the scenario is resolved
-     * THEN Scenario A is returned as the default path
+     * THEN Scenario INSTALL is returned as the default path
      *
-     * @dataProvider scenarioAProvider
+     * @dataProvider scenarioInstallProvider
      * @param list<string> $integrations
      */
-    public function testResolveReturnsScenarioAWhenOutdatedPcpAbsent(array $integrations): void
+    public function testResolveReturnsScenarioInstallWhenOutdatedPcpAbsent(array $integrations): void
     {
         $result = new DetectionResult($integrations);
 
         $scenario = (new ScenarioResolver())->resolve($result);
 
-        $this->assertSame(Scenario::A, $scenario);
+        $this->assertSame(Scenario::INSTALL, $scenario);
     }
 
     /**
      * @return array<string, array{array<int, string>}>
      */
-    public function scenarioAProvider(): array
+    public function scenarioInstallProvider(): array
     {
         return [
             'empty result' => [[]],
@@ -74,4 +74,5 @@ class ScenarioResolverTest extends AbstractTestCase
             ],],
         ];
     }
+
 }

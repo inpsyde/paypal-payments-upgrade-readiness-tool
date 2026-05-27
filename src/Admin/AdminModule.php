@@ -14,6 +14,8 @@ use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Section\CtaSection;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Section\EnvironmentSection;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Section\IntegrationSection;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Section\ToolsPage;
+use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Support\ContactController;
+use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Support\SnapshotBuilder;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Environment\CompatibilityChecker;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\LegacyIntegrationDetector;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\ScenarioResolver;
@@ -46,6 +48,17 @@ class AdminModule implements ServiceModule, ExecutableModule
             InstallController::class => static function (ContainerInterface $c): InstallController {
                 return new InstallController($c->get(PluginInstaller::class));
             },
+            SnapshotBuilder::class => static function (ContainerInterface $c): SnapshotBuilder {
+                return new SnapshotBuilder(
+                    $c->get(CompatibilityChecker::class),
+                    $c->get(LegacyIntegrationDetector::class),
+                    $c->get(ScenarioResolver::class)
+                );
+            },
+            ContactController::class => static function (ContainerInterface $c): ContactController {
+                require_once ABSPATH . 'wp-admin/includes/file.php';
+                return new ContactController($c->get(SnapshotBuilder::class));
+            },
             ToolsPage::class => static function (ContainerInterface $c): ToolsPage {
                 return new ToolsPage(
                     $c->get(LegacyIntegrationDetector::class),
@@ -66,13 +79,37 @@ class AdminModule implements ServiceModule, ExecutableModule
         $basename = $container->get('paypal-ppcp-upgrade.plugin-basename');
         assert(is_string($basename));
 
+        $pluginUrl = $container->get('paypal-ppcp-upgrade.plugin-url');
+        assert(is_string($pluginUrl));
+
         $controller = $container->get(InstallController::class);
         assert($controller instanceof InstallController);
+
+        $contactController = $container->get(ContactController::class);
+        assert($contactController instanceof ContactController);
 
         /**
          * Registers the "PayPal Upgrade Readiness" entry under WP Admin → Tools.
          */
         add_action('admin_menu', [$page, 'register']);
+
+        /**
+         * Enqueues the tools-page stylesheet only on our admin page.
+         */
+        add_action(
+            'admin_enqueue_scripts',
+            static function (string $hookSuffix) use ($pluginUrl): void {
+                if ($hookSuffix !== 'tools_page_paypal-ppcp-upgrade-readiness') {
+                    return;
+                }
+                wp_enqueue_style(
+                    'ppcp-upgrade-tools',
+                    $pluginUrl . 'assets/css/index.css',
+                    [],
+                    '1.0.0'
+                );
+            }
+        );
 
         /**
          * Prepends a "Settings" link to this plugin's row on the Plugins screen.
@@ -96,6 +133,11 @@ class AdminModule implements ServiceModule, ExecutableModule
          * Handles the one-click PCP update form submission.
          */
         add_action('admin_post_paypal_ppcp_update', [$controller, 'handleUpdate']);
+
+        /**
+         * Handles the Contact Support form submission.
+         */
+        add_action('admin_post_paypal_ppcp_contact_support', [$contactController, 'handle']);
 
         return true;
     }

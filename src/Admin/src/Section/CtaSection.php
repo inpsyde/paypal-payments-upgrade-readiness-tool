@@ -17,10 +17,18 @@ class CtaSection
 
     public function render(string $scenario): void
     {
-        $transientKey = 'ppcp_upgrade_result_' . get_current_user_id();
-        $action = (string) get_transient($transientKey);
+        $supportKey = 'ppcp_support_result_' . get_current_user_id();
+        $supportResult = (string) get_transient($supportKey);
+        if ($supportResult !== '') {
+            delete_transient($supportKey);
+            $this->renderSupportResult($supportResult);
+            return;
+        }
+
+        $actionKey = 'ppcp_upgrade_result_' . get_current_user_id();
+        $action = (string) get_transient($actionKey);
         if ($action !== '') {
-            delete_transient($transientKey);
+            delete_transient($actionKey);
         }
 
         if (in_array($action, ['installed', 'updated', 'install_failed', 'update_failed'], true)) {
@@ -83,17 +91,18 @@ class CtaSection
         );
         $actionUrl = admin_url('admin-post.php');
         ?>
-        <div class="notice notice-success inline" style="margin-top:20px">
+        <div class="notice notice-success inline ppcp-notice">
             <p><?= esc_html($text) ?></p>
-            <form method="post" action="<?= esc_url($actionUrl) ?>">
-                <?php wp_nonce_field('paypal_ppcp_install') ?>
-                <input type="hidden" name="action" value="paypal_ppcp_install">
-                <button type="submit" class="button button-primary">
-                    <?= esc_html($installLabel) ?>
-                </button>
-                <?= esc_html(__('or', 'paypal-payments-upgrade-readiness-tool')) ?>
-                <?php $this->renderSupportButton(); ?>
-            </form>
+            <div class="ppcp-actions">
+                <form method="post" action="<?= esc_url($actionUrl) ?>">
+                    <?php wp_nonce_field('paypal_ppcp_install') ?>
+                    <input type="hidden" name="action" value="paypal_ppcp_install">
+                    <button type="submit" class="button button-primary">
+                        <?= esc_html($installLabel) ?>
+                    </button>
+                </form>
+                <?php $this->renderSupportForm(); ?>
+            </div>
         </div>
         <?php
     }
@@ -107,17 +116,18 @@ class CtaSection
         $updateLabel = __('Update Now', 'paypal-payments-upgrade-readiness-tool');
         $actionUrl = admin_url('admin-post.php');
         ?>
-        <div class="notice notice-warning inline" style="margin-top:20px">
+        <div class="notice notice-warning inline ppcp-notice">
             <p><?= esc_html($text) ?></p>
-            <form method="post" action="<?= esc_url($actionUrl) ?>">
-                <?php wp_nonce_field('paypal_ppcp_update') ?>
-                <input type="hidden" name="action" value="paypal_ppcp_update">
-                <button type="submit" class="button button-primary">
-                    <?= esc_html($updateLabel) ?>
-                </button>
-                <?= esc_html(__('or', 'paypal-payments-upgrade-readiness-tool')) ?>
-                <?php $this->renderSupportButton(); ?>
-            </form>
+            <div class="ppcp-actions">
+                <form method="post" action="<?= esc_url($actionUrl) ?>">
+                    <?php wp_nonce_field('paypal_ppcp_update') ?>
+                    <input type="hidden" name="action" value="paypal_ppcp_update">
+                    <button type="submit" class="button button-primary">
+                        <?= esc_html($updateLabel) ?>
+                    </button>
+                </form>
+                <?php $this->renderSupportForm(); ?>
+            </div>
         </div>
         <?php
     }
@@ -151,12 +161,10 @@ class CtaSection
             'paypal-payments-upgrade-readiness-tool'
         );
         ?>
-        <div class="notice notice-success inline" style="margin-top:20px">
+        <div class="notice notice-success inline ppcp-notice">
             <p><?= esc_html($text) ?></p>
-            <p>
-                <?= esc_html($supportText) ?>
-                — <?php $this->renderSupportButton(); ?>
-            </p>
+            <p><?= esc_html($supportText) ?></p>
+            <?php $this->renderSupportForm(); ?>
         </div>
         <?php
     }
@@ -195,11 +203,9 @@ class CtaSection
             'paypal-payments-upgrade-readiness-tool'
         );
         ?>
-        <div class="notice notice-warning inline" style="margin-top:20px">
-            <p>
-                <?= esc_html($text) ?>
-                — <?php $this->renderSupportButton(); ?>
-            </p>
+        <div class="notice notice-warning inline ppcp-notice">
+            <p><?= esc_html($text) ?></p>
+            <?php $this->renderSupportForm(); ?>
         </div>
         <?php
     }
@@ -213,15 +219,14 @@ class CtaSection
         $onboardLabel = __('Connect PayPal Account', 'paypal-payments-upgrade-readiness-tool');
         $onboardUrl = admin_url('admin.php?page=wc-settings&tab=checkout&section=ppcp-gateway');
         ?>
-        <div class="notice notice-success inline" style="margin-top:20px">
+        <div class="notice notice-success inline ppcp-notice">
             <p><?= esc_html($text) ?></p>
             <p>
                 <?= esc_html($nextStepText) ?>
                 — <a href="<?= esc_url($onboardUrl) ?>"
                     class="button button-primary"><?= esc_html($onboardLabel) ?></a>
-                <?= esc_html(__('or', 'paypal-payments-upgrade-readiness-tool')) ?>
-                <?php $this->renderSupportButton(); ?>
             </p>
+            <?php $this->renderSupportForm(); ?>
         </div>
         <?php
     }
@@ -229,25 +234,74 @@ class CtaSection
     private function renderErrorNotice(string $text): void
     {
         ?>
-        <div class="notice notice-error inline" style="margin-top:20px">
-            <p>
-                <?= esc_html($text) ?>
-                — <?php $this->renderSupportButton(); ?>
-            </p>
+        <div class="notice notice-error inline ppcp-notice">
+            <p><?= esc_html($text) ?></p>
+            <?php $this->renderSupportForm(); ?>
         </div>
         <?php
     }
 
-    private function renderSupportButton(): void
+    private function renderSupportResult(string $result): void
     {
-        $label = __('Contact Support', 'paypal-payments-upgrade-readiness-tool');
-        // TODO: replace with the official support URL before release.
-        $url = '#';
+        if ($result === 'contact_sent') {
+            $text = __(
+                'Your support request has been sent. We\'ll get back to you shortly.',
+                'paypal-payments-upgrade-readiness-tool'
+            );
+            ?>
+            <div class="notice notice-success inline ppcp-notice">
+                <p><?= esc_html($text) ?></p>
+            </div>
+            <?php
+            return;
+        }
+
+        $text = __(
+            'Failed to send your request. Please try again.',
+            'paypal-payments-upgrade-readiness-tool'
+        );
         ?>
-        <a href="<?= esc_url($url) ?>"
-            class="button"
-            target="_blank"
-            rel="noopener noreferrer"><?= esc_html($label) ?></a>
+        <div class="notice notice-error inline ppcp-notice">
+            <p><?= esc_html($text) ?></p>
+            <?php $this->renderSupportForm(); ?>
+        </div>
+        <?php
+    }
+
+    private function renderSupportForm(): void
+    {
+        $btnLabel = __('Contact Support', 'paypal-payments-upgrade-readiness-tool');
+        $emailLabel = __(
+            'Your email (we\'ll reply here):',
+            'paypal-payments-upgrade-readiness-tool'
+        );
+        $sendLabel = __('Send', 'paypal-payments-upgrade-readiness-tool');
+        $adminEmail = (string) get_option('admin_email', '');
+        $actionUrl = admin_url('admin-post.php');
+        ?>
+        <details class="ppcp-support">
+            <summary class="button">
+                <?= esc_html($btnLabel) ?>
+            </summary>
+            <div class="ppcp-support__panel">
+                <form method="post" action="<?= esc_url($actionUrl) ?>">
+                    <?php wp_nonce_field('paypal_ppcp_contact_support') ?>
+                    <input type="hidden" name="action" value="paypal_ppcp_contact_support">
+                    <p class="ppcp-support__field">
+                        <label>
+                            <?= esc_html($emailLabel) ?><br>
+                            <input type="email"
+                                    name="ppcp_reply_email"
+                                    value="<?= esc_attr($adminEmail) ?>"
+                                    class="ppcp-support__email">
+                        </label>
+                    </p>
+                    <button type="submit" class="button button-primary">
+                        <?= esc_html($sendLabel) ?>
+                    </button>
+                </form>
+            </div>
+        </details>
         <?php
     }
 }

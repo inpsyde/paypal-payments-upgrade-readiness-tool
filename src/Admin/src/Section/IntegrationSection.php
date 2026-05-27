@@ -24,7 +24,7 @@ class IntegrationSection
             'paypal-payments-upgrade-readiness-tool'
         );
         ?>
-        <h2 style="margin-top:30px"><?= esc_html($heading) ?></h2>
+        <h2 class="ppcp-section-heading"><?= esc_html($heading) ?></h2>
         <?php $this->renderTable($displayIntegrations); ?>
         <?php
     }
@@ -46,8 +46,7 @@ class IntegrationSection
         $colName = __('Integration', 'paypal-payments-upgrade-readiness-tool');
         $colStatus = __('Status', 'paypal-payments-upgrade-readiness-tool');
         ?>
-        <table class="wp-list-table widefat fixed striped"
-                style="max-width:640px;margin-top:20px">
+        <table class="wp-list-table widefat fixed striped ppcp-table">
             <thead>
                 <tr>
                     <th><?= esc_html($colName) ?></th>

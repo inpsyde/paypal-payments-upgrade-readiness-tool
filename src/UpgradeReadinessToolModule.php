@@ -23,6 +23,12 @@ class UpgradeReadinessToolModule implements ServiceModule
                     assert($properties instanceof PluginProperties);
                     return plugin_basename($properties->pluginMainFile());
                 },
+            'paypal-ppcp-upgrade.plugin-url' =>
+                static function (ContainerInterface $c): string {
+                    $properties = $c->get(Package::PROPERTIES);
+                    assert($properties instanceof PluginProperties);
+                    return plugin_dir_url($properties->pluginMainFile());
+                },
         ];
     }
 }

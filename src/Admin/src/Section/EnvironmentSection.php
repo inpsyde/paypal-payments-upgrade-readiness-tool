@@ -70,7 +70,7 @@ class EnvironmentSection
         $docUrl = '#';
         $learnMore = __('Learn more', 'paypal-payments-upgrade-readiness-tool');
         ?>
-        <div class="notice notice-error inline" style="margin-top:10px">
+        <div class="notice notice-error inline ppcp-notice--sm">
             <p>
                 <?= esc_html($message) ?>
                 — <a href="<?= esc_url($docUrl) ?>"
@@ -130,8 +130,7 @@ class EnvironmentSection
             __('Status', 'paypal-payments-upgrade-readiness-tool'),
         ];
         ?>
-        <table class="wp-list-table widefat fixed striped"
-                style="max-width:640px;margin-top:20px">
+        <table class="wp-list-table widefat fixed striped ppcp-table">
             <thead>
                 <tr>
                     <?php foreach ($headers as $header) : ?>
@@ -150,7 +149,7 @@ class EnvironmentSection
 
     private function renderRow(CompatibilityResult $result): void
     {
-        $color = $result->passes() ? 'green' : '#d63638';
+        $statusClass = $result->passes() ? 'ppcp-status--pass' : 'ppcp-status--fail';
         $statusText = $result->passes()
             ? '✓ ' . __('Pass', 'paypal-payments-upgrade-readiness-tool')
             : '⚠ ' . __('Blocker', 'paypal-payments-upgrade-readiness-tool');
@@ -159,7 +158,7 @@ class EnvironmentSection
             <td><?= esc_html($result->component()) ?></td>
             <td><?= esc_html($result->detected()) ?></td>
             <td><?= esc_html($result->required()) ?></td>
-            <td><span style="color:<?= esc_attr($color) ?>"><?= esc_html($statusText) ?></span></td>
+            <td><span class="<?= esc_attr($statusClass) ?>"><?= esc_html($statusText) ?></span></td>
         </tr>
         <?php
     }

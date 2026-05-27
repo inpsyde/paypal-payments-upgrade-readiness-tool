@@ -1,0 +1,55 @@
+.ppcp-notice {
+    margin-top: 20px;
+}
+
+.ppcp-notice--sm {
+    margin-top: 10px;
+}
+
+.ppcp-actions {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.ppcp-support {
+    display: inline-block;
+
+    summary {
+        list-style: none;
+    }
+}
+
+.ppcp-support__panel {
+    margin-top: 8px;
+    padding: 10px;
+    background: #fff;
+    border: 1px solid #ccc;
+}
+
+.ppcp-support__field {
+    margin: 0 0 8px;
+}
+
+.ppcp-support__email {
+    width: 280px;
+    margin-top: 4px;
+}
+
+.ppcp-table {
+    max-width: 640px;
+    margin-top: 20px;
+}
+
+.ppcp-section-heading {
+    margin-top: 30px;
+}
+
+.ppcp-status--pass {
+    color: green;
+}
+
+.ppcp-status--fail {
+    color: #d63638;
+}

@@ -1,0 +1,91 @@
+<?php
+
+declare(strict_types=1);
+
+namespace WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Support;
+
+class ContactController
+{
+    private SnapshotBuilder $builder;
+
+    public function __construct(SnapshotBuilder $builder)
+    {
+        $this->builder = $builder;
+    }
+
+    public function handle(): void
+    {
+        check_admin_referer('paypal_ppcp_contact_support');
+
+        if (!current_user_can('manage_options')) {
+            wp_die(
+                esc_html__(
+                    'You do not have permission to perform this action.',
+                    'paypal-payments-upgrade-readiness-tool'
+                ),
+                '',
+                ['exit' => true]
+            );
+        }
+
+        $replyTo = sanitize_email(
+            wp_unslash(isset($_POST['ppcp_reply_email']) ? (string) $_POST['ppcp_reply_email'] : '')
+        );
+        if ($replyTo === '') {
+            $replyTo = (string) get_option('admin_email', '');
+        }
+
+        $result = $this->sendEmail($replyTo) ? 'contact_sent' : 'contact_failed';
+        set_transient('ppcp_support_result_' . get_current_user_id(), $result, 60);
+
+        wp_safe_redirect(admin_url('tools.php?page=paypal-ppcp-upgrade-readiness'));
+        exit;
+    }
+
+    private function sendEmail(string $replyTo): bool
+    {
+        $snapshotFile = $this->writeTempFile('ppcp-snapshot.txt', $this->builder->build());
+        $healthFile = $this->writeTempFile('site-health.txt', $this->builder->buildSiteHealth());
+
+        $attachments = array_values(array_filter([$snapshotFile, $healthFile]));
+
+        $subject = sprintf(
+            'PayPal Payments Upgrade Readiness — Support Request from %s',
+            get_bloginfo('url')
+        );
+        $body = sprintf(
+            "A merchant has requested support.\n\nSite: %s\nReply-To: %s\n\n"
+                . 'See attached files for environment snapshot and site health info.',
+            get_bloginfo('url'),
+            $replyTo
+        );
+        $headers = $replyTo !== '' ? ['Reply-To: ' . $replyTo] : [];
+
+        $sent = wp_mail(
+            SupportConfig::recipientEmail(),
+            $subject,
+            $body,
+            $headers,
+            $attachments
+        );
+
+        foreach ($attachments as $file) {
+            if (is_file($file)) {
+                wp_delete_file($file);
+            }
+        }
+
+        return $sent;
+    }
+
+    private function writeTempFile(string $filename, string $content): string
+    {
+        $dir = get_temp_dir();
+        $file = $dir . wp_unique_filename($dir, $filename);
+        // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+        if (file_put_contents($file, $content) === false) {
+            return '';
+        }
+        return $file;
+    }
+}

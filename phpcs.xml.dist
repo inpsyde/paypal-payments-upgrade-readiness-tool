@@ -19,6 +19,7 @@
                 <element key="src/Admin/src" value="WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin"/>
                 <element key="src/Admin/src/Installer" value="WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Installer"/>
                 <element key="src/Admin/src/Section" value="WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Section"/>
+                <element key="src/Admin/src/Support" value="WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Support"/>
                 <element key="src/Environment/src" value="WooCommerce\PayPalCommerce\UpgradeReadinessTool\Environment"/>
                 <element key="src/Integration/src" value="WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration"/>
                 <element key="src/Integration/src/Detector" value="WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Detector"/>

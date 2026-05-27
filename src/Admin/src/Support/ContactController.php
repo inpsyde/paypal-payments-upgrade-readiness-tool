@@ -35,8 +35,10 @@ class ContactController
             $replyTo = (string) get_option('admin_email', '');
         }
 
-        $result = $this->sendEmail($replyTo) ? 'contact_sent' : 'contact_failed';
-        set_transient('ppcp_support_result_' . get_current_user_id(), $result, 60);
+        $sent = $this->sendEmail($replyTo);
+        $result = $sent ? 'contact_sent' : 'contact_failed';
+        $ttl = $sent ? 5 * DAY_IN_SECONDS : 60;
+        set_transient('ppcp_support_result_' . get_current_user_id(), $result, $ttl);
 
         wp_safe_redirect(admin_url('tools.php?page=paypal-ppcp-upgrade-readiness'));
         exit;

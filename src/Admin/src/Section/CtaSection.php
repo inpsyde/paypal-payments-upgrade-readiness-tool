@@ -9,6 +9,7 @@ use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Scenario;
 class CtaSection
 {
     private EnvironmentSection $envSection;
+    private string $supportResult = '';
 
     public function __construct(EnvironmentSection $envSection)
     {
@@ -18,11 +19,11 @@ class CtaSection
     public function render(string $scenario): void
     {
         $supportKey = 'ppcp_support_result_' . get_current_user_id();
-        $supportResult = (string) get_transient($supportKey);
-        if ($supportResult !== '') {
+        $this->supportResult = (string) get_transient($supportKey);
+
+        // contact_failed is a one-time flash; contact_sent persists for 5 days.
+        if ($this->supportResult === 'contact_failed') {
             delete_transient($supportKey);
-            $this->renderSupportResult($supportResult);
-            return;
         }
 
         $actionKey = 'ppcp_upgrade_result_' . get_current_user_id();
@@ -241,35 +242,28 @@ class CtaSection
         <?php
     }
 
-    private function renderSupportResult(string $result): void
+    private function renderSupportSent(): void
     {
-        if ($result === 'contact_sent') {
-            $text = __(
-                'Your support request has been sent. We\'ll get back to you shortly.',
-                'paypal-payments-upgrade-readiness-tool'
-            );
-            ?>
-            <div class="notice notice-success inline ppcp-notice">
-                <p><?= esc_html($text) ?></p>
-            </div>
-            <?php
-            return;
-        }
-
-        $text = __(
-            'Failed to send your request. Please try again.',
+        $btnLabel = __('Contact Support', 'paypal-payments-upgrade-readiness-tool');
+        $sentText = __(
+            'We\'ve received your request and are processing it. Check your email for next steps.',
             'paypal-payments-upgrade-readiness-tool'
         );
         ?>
-        <div class="notice notice-error inline ppcp-notice">
-            <p><?= esc_html($text) ?></p>
-            <?php $this->renderSupportForm(); ?>
-        </div>
+        <button type="button" class="button" disabled>
+            <?= esc_html($btnLabel) ?>
+        </button>
+        <p class="ppcp-support__sent"><?= esc_html($sentText) ?></p>
         <?php
     }
 
     private function renderSupportForm(): void
     {
+        if ($this->supportResult === 'contact_sent') {
+            $this->renderSupportSent();
+            return;
+        }
+
         $btnLabel = __('Contact Support', 'paypal-payments-upgrade-readiness-tool');
         $emailLabel = __(
             'Your email (we\'ll reply here):',
@@ -278,12 +272,20 @@ class CtaSection
         $sendLabel = __('Send', 'paypal-payments-upgrade-readiness-tool');
         $adminEmail = (string) get_option('admin_email', '');
         $actionUrl = admin_url('admin-post.php');
+        $failed = $this->supportResult === 'contact_failed';
+        $errorText = __(
+            'Failed to send your request. Please try again.',
+            'paypal-payments-upgrade-readiness-tool'
+        );
         ?>
-        <details class="ppcp-support">
+        <details class="ppcp-support"<?= esc_attr($failed ? ' open' : '') ?>>
             <summary class="button">
                 <?= esc_html($btnLabel) ?>
             </summary>
             <div class="ppcp-support__panel">
+                <?php if ($failed) : ?>
+                    <p class="ppcp-support__error"><?= esc_html($errorText) ?></p>
+                <?php endif; ?>
                 <form method="post" action="<?= esc_url($actionUrl) ?>">
                     <?php wp_nonce_field('paypal_ppcp_contact_support') ?>
                     <input type="hidden" name="action" value="paypal_ppcp_contact_support">

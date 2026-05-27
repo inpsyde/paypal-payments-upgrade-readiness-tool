@@ -53,3 +53,14 @@
 .ppcp-status--fail {
     color: #d63638;
 }
+
+.ppcp-support__sent {
+    margin: 6px 0 0;
+    color: #646970;
+    font-style: italic;
+}
+
+.ppcp-support__error {
+    margin: 0 0 8px;
+    color: #d63638;
+}

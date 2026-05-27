@@ -6,6 +6,8 @@ parameters:
     scanFiles:
         - vendor/inpsyde/wp-stubs-versions/latest.php
         - stubs/woocommerce-functions.php
+    stubFiles:
+        - stubs/wordpress-functions.php
     paths:
         - ./src
         - ./index.php

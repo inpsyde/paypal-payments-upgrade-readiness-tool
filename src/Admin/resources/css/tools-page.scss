@@ -1,66 +1,507 @@
-.ppcp-notice {
-    margin-top: 20px;
+// Design tokens
+$color-text:          #1e1e1e;
+$color-border:        #c3c4c7;
+$color-page-bg:       #f0f0f0;
+
+$color-green-strong:  #008200;
+$color-green-mid:     #4ab866;
+$color-green-light:   #00bb5d;
+$color-green-bg:      #edf9f0;
+$color-green-card:    rgba(74, 184, 102, 0.1);
+
+$color-red:           #cc1818;
+$color-red-bg:        rgba(204, 24, 24, 0.1);
+
+$color-blue:          #3858e9;
+$color-blue-bg:       rgba(56, 88, 233, 0.1);
+
+$color-amber:         #f0b849;
+$color-amber-bg:      rgba(240, 184, 73, 0.1);
+
+// Page wrapper
+.ppcp-wrap {
+    background: $color-page-bg;
+    margin-right: 0;
+    padding-bottom: 40px;
 }
 
-.ppcp-notice--sm {
-    margin-top: 10px;
+.ppcp-subtitle {
+    font-size: 13px;
+    line-height: 20px;
+    color: $color-text;
+    margin: 4px 0 16px;
 }
 
-.ppcp-actions {
+// Banner (full-width notice above cards)
+.ppcp-banner {
     display: flex;
-    gap: 8px;
-    align-items: flex-start;
-    flex-wrap: wrap;
+    align-items: center;
+    padding: 8px 12px;
+    margin: 0 0 16px;
+    border-left: 4px solid transparent;
+    max-width: 699px;
+
+    p {
+        margin: 0;
+        font-size: 13px;
+        line-height: 20px;
+        font-weight: 700;
+        color: $color-text;
+    }
+
+    &--success {
+        background: $color-green-bg;
+        border-left-color: $color-green-light;
+    }
+
+    &--error {
+        background: $color-red-bg;
+        border-left-color: $color-red;
+    }
+
+    &--warning {
+        background: $color-amber-bg;
+        border-left-color: $color-amber;
+
+        a {
+            color: $color-text;
+            font-weight: 700;
+        }
+    }
 }
 
-.ppcp-support {
-    display: inline-block;
+// Card stack
+.ppcp-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 699px;
+}
 
-    summary {
-        list-style: none;
+// Cards
+.ppcp-card {
+    background: #fff;
+    padding: 24px;
+    box-sizing: border-box;
+    width: 100%;
+
+    // remove default <details> marker
+    &[open] > summary::marker,
+    &[open] > summary::-webkit-details-marker,
+    & > summary::marker,
+    & > summary::-webkit-details-marker {
+        display: none;
+        content: '';
+    }
+
+    &--action {
+        background: $color-blue-bg;
+    }
+
+    &--complete {
+        background: $color-green-card;
+    }
+
+    &--error {
+        background: $color-red-bg;
+    }
+
+    &--locked {
+        opacity: 0.2;
+        pointer-events: none;
+    }
+}
+
+// Card header (also the <summary> for collapsible cards)
+.ppcp-card__header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+    cursor: default;
+    padding: 0;
+
+    .ppcp-card--action & {
+        cursor: default;
+    }
+
+    details & {
+        cursor: pointer;
+    }
+}
+
+.ppcp-card__title {
+    font-size: 15px;
+    line-height: 24px;
+    font-weight: 700;
+    color: $color-text;
+}
+
+// Step badges
+.ppcp-step-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 15px;
+    line-height: 24px;
+    font-weight: 700;
+    flex-shrink: 0;
+
+    &--green {
+        background: $color-green-bg;
+        color: $color-green-strong;
+    }
+
+    &--red {
+        background: $color-red;
+        color: #fff;
+    }
+
+    &--blue {
+        background: $color-blue;
+        color: #fff;
+    }
+
+    // Checkmark badge for installed/complete states
+    &--check {
+        background: $color-green-mid;
+
+        &::after {
+            content: '✓';
+            color: #fff;
+            font-size: 13px;
+            font-weight: 700;
+        }
+    }
+}
+
+// Rows inside cards
+.ppcp-card__rows {
+    display: flex;
+    flex-direction: column;
+    margin-top: 8px;
+}
+
+.ppcp-card__row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    gap: 8px;
+    border-top: 1px solid $color-border;
+
+    &:last-of-type {
+        border-bottom: 1px solid $color-border;
+    }
+
+    &--blocker {
+        flex-wrap: wrap;
+    }
+}
+
+.ppcp-card__row-left {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+}
+
+.ppcp-card__row-right {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+// Row icons (check / error circles)
+.ppcp-row-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    font-size: 14px;
+    font-weight: 700;
+
+    &--pass {
+        color: $color-green-light;
+
+        &::after {
+            content: '✓';
+        }
+    }
+
+    &--fail {
+        color: $color-red;
+
+        &::after {
+            content: '✕';
+        }
+    }
+}
+
+.ppcp-row-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.ppcp-row-label {
+    font-size: 13px;
+    line-height: 20px;
+    font-weight: 700;
+    color: $color-text;
+}
+
+.ppcp-row-desc {
+    font-size: 13px;
+    line-height: 20px;
+    font-weight: 400;
+    color: $color-text;
+}
+
+// Status pills
+.ppcp-status-pill {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+    padding: 0 6px;
+    height: 20px;
+    font-size: 13px;
+    line-height: 20px;
+    white-space: nowrap;
+
+    &--ok {
+        background: $color-green-bg;
+        color: $color-green-strong;
+    }
+
+    &--error {
+        background: $color-red-bg;
+        color: $color-red;
+    }
+}
+
+.ppcp-status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+
+    &--ok {
+        background: $color-green-strong;
+    }
+
+    &--error {
+        background: $color-red;
+    }
+}
+
+// Blocker expansion row (shown below a failing requirement row)
+.ppcp-card__blocker-body {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    width: 100%;
+    background: $color-red-bg;
+    border-bottom: 1px solid $color-border;
+    box-sizing: border-box;
+    flex-basis: 100%;
+}
+
+.ppcp-card__blocker-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.ppcp-card__blocker-title {
+    font-size: 13px;
+    line-height: 20px;
+    font-weight: 700;
+    color: $color-red;
+}
+
+.ppcp-card__blocker-desc {
+    font-size: 13px;
+    line-height: 20px;
+    font-weight: 400;
+    color: $color-text;
+}
+
+// Action card body text
+.ppcp-card__body-text {
+    font-size: 13px;
+    line-height: 20px;
+    color: $color-text;
+    margin: 8px 0 16px;
+
+    &--error {
+        color: $color-red;
+        font-weight: 700;
+    }
+}
+
+// Card footer (help text + contact form trigger)
+.ppcp-card__footer {
+    margin-top: 12px;
+    font-size: 12px;
+    line-height: 16px;
+    color: $color-text;
+
+    a {
+        color: $color-text;
+        text-decoration: underline;
+    }
+
+    // lay the footer text and the <details> side by side inline
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.25em;
+}
+
+// Buttons
+.ppcp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 12px;
+    height: 40px;
+    font-size: 13px;
+    line-height: 20px;
+    font-weight: 500;
+    border-radius: 2px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    box-sizing: border-box;
+
+    &--primary {
+        background: $color-blue;
+        color: #fff;
+
+        &:hover,
+        &:focus {
+            background: darken($color-blue, 8%);
+            color: #fff;
+        }
+
+        &:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    }
+
+    &--danger {
+        background: $color-red;
+        color: #fff;
+        height: 32px;
+        padding: 4px 12px;
+
+        &:hover,
+        &:focus {
+            background: darken($color-red, 8%);
+            color: #fff;
+        }
+    }
+
+    &--outline {
+        background: #fff;
+        color: $color-blue;
+        border: 1px solid $color-blue;
+        height: 40px;
+        padding: 8px 12px;
+        width: 56px;
+        flex-shrink: 0;
+
+        &:hover,
+        &:focus {
+            background: $color-blue-bg;
+        }
+    }
+}
+
+// Contact support <details>/<summary> inline in card footers
+.ppcp-support {
+    display: inline;
+
+    &[open] {
+        display: block;
+        width: 100%;
+    }
+}
+
+.ppcp-support__trigger {
+    display: inline;
+    list-style: none;
+    font-size: 12px;
+    line-height: 16px;
+    color: $color-text;
+    text-decoration: underline;
+    cursor: pointer;
+
+    &::marker,
+    &::-webkit-details-marker {
+        display: none;
+        content: '';
     }
 }
 
 .ppcp-support__panel {
     margin-top: 8px;
-    padding: 10px;
-    background: #fff;
-    border: 1px solid #ccc;
+    width: 100%;
 }
 
-.ppcp-support__field {
-    margin: 0 0 8px;
+.ppcp-support__label {
+    display: block;
+    font-size: 12px;
+    line-height: 16px;
+    color: $color-text;
+    margin-bottom: 6px;
+}
+
+.ppcp-support__fields {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    align-items: center;
 }
 
 .ppcp-support__email {
-    width: 280px;
-    margin-top: 4px;
-}
-
-.ppcp-table {
-    max-width: 640px;
-    margin-top: 20px;
-}
-
-.ppcp-section-heading {
-    margin-top: 30px;
-}
-
-.ppcp-status--pass {
-    color: green;
-}
-
-.ppcp-status--fail {
-    color: #d63638;
-}
-
-.ppcp-support__sent {
-    margin: 6px 0 0;
-    color: #646970;
-    font-style: italic;
+    flex: 1;
+    height: 40px;
+    padding: 8px;
+    font-size: 13px;
+    border: 1px solid #949494;
+    border-radius: 2px;
+    box-sizing: border-box;
 }
 
 .ppcp-support__error {
     margin: 0 0 8px;
-    color: #d63638;
+    font-size: 12px;
+    color: $color-red;
+}
+
+.ppcp-support__sent {
+    margin: 0;
+    font-size: 12px;
+    line-height: 16px;
+    color: #646970;
+    font-style: italic;
 }

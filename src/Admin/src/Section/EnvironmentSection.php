@@ -4,18 +4,21 @@ declare(strict_types=1);
 
 namespace WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Section;
 
+use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Support\SupportFormRenderer;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Environment\CompatibilityChecker;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Environment\CompatibilityResult;
 
 class EnvironmentSection
 {
     private CompatibilityChecker $checker;
+    private SupportFormRenderer $supportForm;
     /** @var list<CompatibilityResult>|null */
     private ?array $cachedResults = null;
 
-    public function __construct(CompatibilityChecker $checker)
+    public function __construct(CompatibilityChecker $checker, SupportFormRenderer $supportForm)
     {
         $this->checker = $checker;
+        $this->supportForm = $supportForm;
     }
 
     public function hasBlockers(): bool
@@ -29,138 +32,189 @@ class EnvironmentSection
         return false;
     }
 
-    public function render(): void
+    public function render(bool $collapsed = false): void
     {
-        $heading = __(
-            'Environment Requirements',
-            'paypal-payments-upgrade-readiness-tool'
-        );
+        $badgeClass = $this->hasBlockers() ? 'ppcp-step-badge--red' : 'ppcp-step-badge--green';
+        $heading = __('Site technical requirements', 'paypal-payments-upgrade-readiness-tool');
         ?>
-        <h2><?= esc_html($heading) ?></h2>
-        <?php $this->renderNotices(); ?>
-        <?php $this->renderTable(); ?>
-        <?php
-    }
-
-    private function renderNotices(): void
-    {
-        if (!$this->hasBlockers()) {
-            $text = __(
-                'All environment requirements are met.',
-                'paypal-payments-upgrade-readiness-tool'
-            );
-            ?>
-            <div class="notice notice-success inline"><p><?= esc_html($text) ?></p></div>
-            <?php
-            return;
-        }
-
-        foreach ($this->results() as $result) {
-            if ($result->passes()) {
-                continue;
-            }
-            $this->renderBlockerNotice($result);
-        }
-    }
-
-    private function renderBlockerNotice(CompatibilityResult $result): void
-    {
-        $message = $this->blockerMessage($result);
-        // TODO: replace with official per-component documentation URLs before release.
-        $docUrl = '#';
-        $learnMore = __('Learn more', 'paypal-payments-upgrade-readiness-tool');
-        ?>
-        <div class="notice notice-error inline ppcp-notice--sm">
-            <p>
-                <?= esc_html($message) ?>
-                — <a href="<?= esc_url($docUrl) ?>"
-                    target="_blank"
-                    rel="noopener noreferrer"><?= esc_html($learnMore) ?></a>
-            </p>
-        </div>
-        <?php
-    }
-
-    private function blockerMessage(CompatibilityResult $result): string
-    {
-        $detected = $result->detected();
-        $required = $result->required();
-
-        if ($result->component() === 'PHP') {
-            // translators: %1$s = detected PHP version, %2$s = required PHP version.
-            $format = __(
-                'Please upgrade PHP to %2$s or higher (you have %1$s).',
-                'paypal-payments-upgrade-readiness-tool'
-            );
-            return sprintf($format, $detected, $required);
-        }
-
-        if ($result->component() === 'WordPress') {
-            // translators: %1$s = detected WP version, %2$s = required WP version.
-            $format = __(
-                'Please upgrade WordPress to %2$s or higher (you have %1$s).',
-                'paypal-payments-upgrade-readiness-tool'
-            );
-            return sprintf($format, $detected, $required);
-        }
-
-        if ($result->component() === 'WooCommerce') {
-            // translators: %1$s = detected WooCommerce version, %2$s = required version.
-            $format = __(
-                'Please update WooCommerce to %2$s or higher (you have %1$s).',
-                'paypal-payments-upgrade-readiness-tool'
-            );
-            return sprintf($format, $detected, $required);
-        }
-
-        // translators: %1$s = component name, %2$s = required version.
-        $format = __(
-            '%1$s does not meet the minimum requirement (%2$s).',
-            'paypal-payments-upgrade-readiness-tool'
-        );
-        return sprintf($format, $result->component(), $required);
-    }
-
-    private function renderTable(): void
-    {
-        $headers = [
-            __('Component', 'paypal-payments-upgrade-readiness-tool'),
-            __('Detected', 'paypal-payments-upgrade-readiness-tool'),
-            __('Required', 'paypal-payments-upgrade-readiness-tool'),
-            __('Status', 'paypal-payments-upgrade-readiness-tool'),
-        ];
-        ?>
-        <table class="wp-list-table widefat fixed striped ppcp-table">
-            <thead>
-                <tr>
-                    <?php foreach ($headers as $header) : ?>
-                        <th><?= esc_html($header) ?></th>
-                    <?php endforeach; ?>
-                </tr>
-            </thead>
-            <tbody>
+        <details class="ppcp-card" <?= $collapsed ? '' : 'open' ?>>
+            <summary class="ppcp-card__header">
+                <span class="ppcp-step-badge <?= esc_attr($badgeClass) ?>" aria-hidden="true">1</span>
+                <span class="ppcp-card__title"><?= esc_html($heading) ?></span>
+            </summary>
+            <div class="ppcp-card__rows">
                 <?php foreach ($this->results() as $result) : ?>
                     <?php $this->renderRow($result); ?>
                 <?php endforeach; ?>
-            </tbody>
-        </table>
+            </div>
+            <?php $this->renderFooter(); ?>
+        </details>
         <?php
     }
 
     private function renderRow(CompatibilityResult $result): void
     {
-        $statusClass = $result->passes() ? 'ppcp-status--pass' : 'ppcp-status--fail';
-        $statusText = $result->passes()
-            ? '✓ ' . __('Pass', 'paypal-payments-upgrade-readiness-tool')
-            : '⚠ ' . __('Blocker', 'paypal-payments-upgrade-readiness-tool');
+        $rowClass = $result->passes() ? 'ppcp-card__row' : 'ppcp-card__row ppcp-card__row--blocker';
         ?>
-        <tr>
-            <td><?= esc_html($result->component()) ?></td>
-            <td><?= esc_html($result->detected()) ?></td>
-            <td><?= esc_html($result->required()) ?></td>
-            <td><span class="<?= esc_attr($statusClass) ?>"><?= esc_html($statusText) ?></span></td>
-        </tr>
+        <div class="<?= esc_attr($rowClass) ?>">
+            <div class="ppcp-card__row-left">
+                <?php $this->renderRowIcon($result->passes()); ?>
+                <div class="ppcp-row-text">
+                    <span class="ppcp-row-label"><?= esc_html($result->component()) ?> <?= esc_html(__('version', 'paypal-payments-upgrade-readiness-tool')) ?></span>
+                    <span class="ppcp-row-desc"><?= esc_html($this->rowDescription($result)) ?></span>
+                </div>
+            </div>
+            <div class="ppcp-card__row-right">
+                <?php $this->renderStatusPill($result->passes()); ?>
+            </div>
+        </div>
         <?php
+        if (!$result->passes()) {
+            $this->renderBlockerExpansion($result);
+        }
+    }
+
+    private function renderRowIcon(bool $passes): void
+    {
+        $cls = $passes ? 'ppcp-row-icon ppcp-row-icon--pass' : 'ppcp-row-icon ppcp-row-icon--fail';
+        $srText = $passes
+            ? __('Pass', 'paypal-payments-upgrade-readiness-tool')
+            : __('Fail', 'paypal-payments-upgrade-readiness-tool');
+        ?>
+        <span class="<?= esc_attr($cls) ?>" aria-hidden="true"></span>
+        <span class="screen-reader-text"><?= esc_html($srText) ?></span>
+        <?php
+    }
+
+    private function renderStatusPill(bool $passes): void
+    {
+        if ($passes) {
+            $pillClass = 'ppcp-status-pill ppcp-status-pill--ok';
+            $dotClass = 'ppcp-status-dot ppcp-status-dot--ok';
+            $label = __('Ok', 'paypal-payments-upgrade-readiness-tool');
+        } else {
+            $pillClass = 'ppcp-status-pill ppcp-status-pill--error';
+            $dotClass = 'ppcp-status-dot ppcp-status-dot--error';
+            $label = __('Needs update', 'paypal-payments-upgrade-readiness-tool');
+        }
+        ?>
+        <span class="<?= esc_attr($pillClass) ?>">
+            <span class="<?= esc_attr($dotClass) ?>" aria-hidden="true"></span>
+            <span><?= esc_html($label) ?></span>
+        </span>
+        <?php
+    }
+
+    private function renderBlockerExpansion(CompatibilityResult $result): void
+    {
+        $title = $this->blockerTitle($result);
+        $desc = $this->blockerDescription($result);
+        $updateUrl = $this->updateUrl($result);
+        $updateLabel = $this->updateLabel($result);
+        ?>
+        <div class="ppcp-card__blocker-body">
+            <div class="ppcp-card__blocker-text">
+                <span class="ppcp-card__blocker-title"><?= esc_html($title) ?></span>
+                <span class="ppcp-card__blocker-desc"><?= esc_html($desc) ?></span>
+            </div>
+            <?php if ($updateUrl !== '') : ?>
+                <a href="<?= esc_url($updateUrl) ?>" class="ppcp-btn ppcp-btn--danger">
+                    <?= esc_html($updateLabel) ?>
+                </a>
+            <?php endif; ?>
+        </div>
+        <?php
+    }
+
+    private function renderFooter(): void
+    {
+        $docUrl = '#';
+        $docLabel = __('Read the documentation', 'paypal-payments-upgrade-readiness-tool');
+        $preText = __(
+            'Not sure what one of these means?',
+            'paypal-payments-upgrade-readiness-tool'
+        );
+        $orText = __('or', 'paypal-payments-upgrade-readiness-tool');
+        ?>
+        <div class="ppcp-card__footer">
+            <span><?= esc_html($preText) ?> <a href="<?= esc_url($docUrl) ?>"><?= esc_html($docLabel) ?></a> <?= esc_html($orText) ?> </span>
+            <?php $this->supportForm->render(); ?>
+        </div>
+        <?php
+    }
+
+    private function rowDescription(CompatibilityResult $result): string
+    {
+        if ($result->passes()) {
+            // translators: %1$s = component name, %2$s = detected version.
+            return sprintf(
+                __('Your %1$s (%2$s) is up to date and fully compatible', 'paypal-payments-upgrade-readiness-tool'),
+                $result->component(),
+                $result->detected()
+            );
+        }
+
+        // translators: %1$s = component name, %2$s = detected version.
+        return sprintf(
+            __('Your version (%1$s) needs updating to %2$s or higher', 'paypal-payments-upgrade-readiness-tool'),
+            $result->detected(),
+            $result->required()
+        );
+    }
+
+    private function blockerTitle(CompatibilityResult $result): string
+    {
+        // translators: %s = component name.
+        return sprintf(
+            __('%s is out of date', 'paypal-payments-upgrade-readiness-tool'),
+            $result->component()
+        );
+    }
+
+    private function blockerDescription(CompatibilityResult $result): string
+    {
+        if ($result->component() === 'WooCommerce') {
+            return __(
+                "Updating takes about 1 minute and won't affect your store, products, or orders. Your data is safe.",
+                'paypal-payments-upgrade-readiness-tool'
+            );
+        }
+
+        if ($result->component() === 'WordPress') {
+            return __(
+                "Updating WordPress takes a few minutes and won't affect your content or orders.",
+                'paypal-payments-upgrade-readiness-tool'
+            );
+        }
+
+        // translators: %1$s = component name, %2$s = required version.
+        return sprintf(
+            __('%1$s must be %2$s or higher. Contact your hosting provider to upgrade.', 'paypal-payments-upgrade-readiness-tool'),
+            $result->component(),
+            $result->required()
+        );
+    }
+
+    private function updateUrl(CompatibilityResult $result): string
+    {
+        if ($result->component() === 'WooCommerce') {
+            return admin_url('plugins.php?plugin_status=upgrade');
+        }
+
+        if ($result->component() === 'WordPress') {
+            return admin_url('update-core.php');
+        }
+
+        return '';
+    }
+
+    private function updateLabel(CompatibilityResult $result): string
+    {
+        // translators: %s = component name.
+        return sprintf(
+            __('Update %s now', 'paypal-payments-upgrade-readiness-tool'),
+            $result->component()
+        );
     }
 
     /** @return list<CompatibilityResult> */

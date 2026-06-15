@@ -4,61 +4,66 @@ declare(strict_types=1);
 
 namespace WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Section;
 
+use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Support\SupportFormRenderer;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\DetectedIntegration;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\DetectionResult;
 
 class IntegrationSection
 {
-    public function render(DetectionResult $detection): void
-    {
-        $displayIntegrations = [];
-        $hidden = [DetectedIntegration::CURRENT_PCP, DetectedIntegration::ONBOARDED_PCP];
-        foreach ($detection->activeIntegrations() as $key) {
-            if (!in_array($key, $hidden, true)) {
-                $displayIntegrations[] = $key;
-            }
-        }
+    private SupportFormRenderer $supportForm;
 
-        $heading = __(
-            'Detected PayPal Integrations',
-            'paypal-payments-upgrade-readiness-tool'
-        );
+    public function __construct(SupportFormRenderer $supportForm)
+    {
+        $this->supportForm = $supportForm;
+    }
+
+    public function render(DetectionResult $detection, bool $collapsed = false): void
+    {
+        $heading = __('Your current PayPal setup', 'paypal-payments-upgrade-readiness-tool');
+        $displayIntegrations = $this->displayIntegrations($detection);
         ?>
-        <h2 class="ppcp-section-heading"><?= esc_html($heading) ?></h2>
-        <?php $this->renderTable($displayIntegrations); ?>
+        <details class="ppcp-card" <?= $collapsed ? '' : 'open' ?>>
+            <summary class="ppcp-card__header">
+                <span class="ppcp-step-badge ppcp-step-badge--green" aria-hidden="true">2</span>
+                <span class="ppcp-card__title"><?= esc_html($heading) ?></span>
+            </summary>
+            <div class="ppcp-card__rows">
+                <?php if ($displayIntegrations === []) : ?>
+                    <?php $this->renderNoLegacyRow(); ?>
+                <?php else : ?>
+                    <?php foreach ($displayIntegrations as $key) : ?>
+                        <?php $this->renderRow($key); ?>
+                    <?php endforeach; ?>
+                <?php endif; ?>
+            </div>
+            <?php $this->renderFooter(); ?>
+        </details>
         <?php
     }
 
-    /** @param list<string> $integrations */
-    private function renderTable(array $integrations): void
+    private function renderNoLegacyRow(): void
     {
-        if ($integrations === []) {
-            $text = __(
-                'No active legacy PayPal integrations detected.',
-                'paypal-payments-upgrade-readiness-tool'
-            );
-            ?>
-            <p><?= esc_html($text) ?></p>
-            <?php
-            return;
-        }
-
-        $colName = __('Integration', 'paypal-payments-upgrade-readiness-tool');
-        $colStatus = __('Status', 'paypal-payments-upgrade-readiness-tool');
+        $label = __('No legacy PayPal integrations found', 'paypal-payments-upgrade-readiness-tool');
+        $desc = __(
+            "We checked your site thoroughly and found no old PayPal plugins that could interfere with the upgrade. You're in a clean state — everything is ready to go.",
+            'paypal-payments-upgrade-readiness-tool'
+        );
         ?>
-        <table class="wp-list-table widefat fixed striped ppcp-table">
-            <thead>
-                <tr>
-                    <th><?= esc_html($colName) ?></th>
-                    <th><?= esc_html($colStatus) ?></th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php foreach ($integrations as $key) : ?>
-                    <?php $this->renderRow($key); ?>
-                <?php endforeach; ?>
-            </tbody>
-        </table>
+        <div class="ppcp-card__row">
+            <div class="ppcp-card__row-left">
+                <span class="ppcp-row-icon ppcp-row-icon--pass" aria-hidden="true"></span>
+                <div class="ppcp-row-text">
+                    <span class="ppcp-row-label"><?= esc_html($label) ?></span>
+                    <span class="ppcp-row-desc"><?= esc_html($desc) ?></span>
+                </div>
+            </div>
+            <div class="ppcp-card__row-right">
+                <span class="ppcp-status-pill ppcp-status-pill--ok">
+                    <span class="ppcp-status-dot ppcp-status-dot--ok" aria-hidden="true"></span>
+                    <span><?= esc_html(__('Ok', 'paypal-payments-upgrade-readiness-tool')) ?></span>
+                </span>
+            </div>
+        </div>
         <?php
     }
 
@@ -67,10 +72,38 @@ class IntegrationSection
         $label = DetectedIntegration::name($key);
         $status = $this->integrationStatus($key);
         ?>
-        <tr>
-            <td><?= esc_html($label) ?></td>
-            <td><?= esc_html($status) ?></td>
-        </tr>
+        <div class="ppcp-card__row">
+            <div class="ppcp-card__row-left">
+                <span class="ppcp-row-icon ppcp-row-icon--fail" aria-hidden="true"></span>
+                <div class="ppcp-row-text">
+                    <span class="ppcp-row-label"><?= esc_html($label) ?></span>
+                    <span class="ppcp-row-desc"><?= esc_html($status) ?></span>
+                </div>
+            </div>
+            <div class="ppcp-card__row-right">
+                <span class="ppcp-status-pill ppcp-status-pill--error">
+                    <span class="ppcp-status-dot ppcp-status-dot--error" aria-hidden="true"></span>
+                    <span><?= esc_html(__('Active', 'paypal-payments-upgrade-readiness-tool')) ?></span>
+                </span>
+            </div>
+        </div>
+        <?php
+    }
+
+    private function renderFooter(): void
+    {
+        $preText = __(
+            "Think you have a PayPal plugin that isn't showing up here?",
+            'paypal-payments-upgrade-readiness-tool'
+        );
+        $learnUrl = '#';
+        $learnLabel = __('Learn why', 'paypal-payments-upgrade-readiness-tool');
+        $orText = __('or', 'paypal-payments-upgrade-readiness-tool');
+        ?>
+        <div class="ppcp-card__footer">
+            <span><?= esc_html($preText) ?> <a href="<?= esc_url($learnUrl) ?>"><?= esc_html($learnLabel) ?></a> <?= esc_html($orText) ?> </span>
+            <?php $this->supportForm->render(); ?>
+        </div>
         <?php
     }
 
@@ -80,6 +113,20 @@ class IntegrationSection
             return __('Installed (outdated)', 'paypal-payments-upgrade-readiness-tool');
         }
 
-        return __('Active', 'paypal-payments-upgrade-readiness-tool');
+        return __('Active — will be replaced by PayPal Payments', 'paypal-payments-upgrade-readiness-tool');
+    }
+
+    /** @return list<string> */
+    private function displayIntegrations(DetectionResult $detection): array
+    {
+        $hidden = [DetectedIntegration::CURRENT_PCP, DetectedIntegration::ONBOARDED_PCP];
+        $result = [];
+        foreach ($detection->activeIntegrations() as $key) {
+            if (!in_array($key, $hidden, true)) {
+                $result[] = $key;
+            }
+        }
+
+        return $result;
     }
 }

@@ -16,6 +16,7 @@ use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Section\IntegrationSec
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Section\ToolsPage;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Support\ContactController;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Support\SnapshotBuilder;
+use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Support\SupportFormRenderer;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Environment\CompatibilityChecker;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\LegacyIntegrationDetector;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\ScenarioResolver;
@@ -27,14 +28,20 @@ class AdminModule implements ServiceModule, ExecutableModule
     public function services(): array
     {
         return [
+            SupportFormRenderer::class => static function (): SupportFormRenderer {
+                return new SupportFormRenderer();
+            },
             EnvironmentSection::class => static function (ContainerInterface $c): EnvironmentSection {
-                return new EnvironmentSection($c->get(CompatibilityChecker::class));
+                return new EnvironmentSection(
+                    $c->get(CompatibilityChecker::class),
+                    $c->get(SupportFormRenderer::class)
+                );
             },
             CtaSection::class => static function (ContainerInterface $c): CtaSection {
-                return new CtaSection($c->get(EnvironmentSection::class));
+                return new CtaSection($c->get(SupportFormRenderer::class));
             },
-            IntegrationSection::class => static function (): IntegrationSection {
-                return new IntegrationSection();
+            IntegrationSection::class => static function (ContainerInterface $c): IntegrationSection {
+                return new IntegrationSection($c->get(SupportFormRenderer::class));
             },
             PluginInstaller::class => static function (): PluginInstaller {
                 require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';

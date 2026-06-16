@@ -43,24 +43,31 @@ class CtaSection
 
     public function renderOnboarded(): void
     {
-        $title = __('All done! Your store is ready to take payments.', 'paypal-payments-upgrade-readiness-tool');
-        $p1 = __(
+        $title = __(
+            'All done! Your store is ready to take payments.',
+            'paypal-payments-upgrade-readiness-tool'
+        );
+        $body1 = __(
             "PayPal Payments is connected and running.",
             'paypal-payments-upgrade-readiness-tool'
         );
-		$p2 = __(
-			"Your customers can now check out with PayPal — safely and without interruptions.",
-			'paypal-payments-upgrade-readiness-tool'
-		);
+        $body2 = __(
+            "Your customers can now check out with PayPal — safely and without interruptions.",
+            'paypal-payments-upgrade-readiness-tool'
+        );
         $footerPre = __('Need more help?', 'paypal-payments-upgrade-readiness-tool');
+        $ariaComplete = __('Complete', 'paypal-payments-upgrade-readiness-tool');
         ?>
         <div class="ppcp-card ppcp-card--complete">
             <div class="ppcp-card__header">
-                <span class="ppcp-step-badge ppcp-step-badge--check" aria-label="<?= esc_attr(__('Complete', 'paypal-payments-upgrade-readiness-tool')) ?>"></span>
+                <span
+                    class="ppcp-step-badge ppcp-step-badge--check"
+                    aria-label="<?= esc_attr($ariaComplete) ?>"
+                ></span>
                 <span class="ppcp-card__title"><?= esc_html($title) ?></span>
             </div>
-            <p class="ppcp-card__body-text"><?= esc_html($p1) ?></p>
-			<p class="ppcp-card__body-text"><?= esc_html($p2) ?></p>
+            <p class="ppcp-card__body-text"><?= esc_html($body1) ?></p>
+            <p class="ppcp-card__body-text"><?= esc_html($body2) ?></p>
             <div class="ppcp-card__footer">
                 <span><?= esc_html($footerPre) ?> </span>
                 <?php $this->supportForm->render(); ?>
@@ -81,14 +88,23 @@ class CtaSection
 
     private function renderInstall(): void
     {
-        $heading = __('Install the PayPal Payments plugin', 'paypal-payments-upgrade-readiness-tool');
+        $heading = __(
+            'Install the PayPal Payments plugin',
+            'paypal-payments-upgrade-readiness-tool'
+        );
         $body = __(
             "Your site is ready. Installation takes about 2 minutes and won't interrupt your store.",
             'paypal-payments-upgrade-readiness-tool'
         );
-        $btnLabel = __('Install WooCommerce PayPal Payments', 'paypal-payments-upgrade-readiness-tool');
+        $btnLabel = __(
+            'Install WooCommerce PayPal Payments',
+            'paypal-payments-upgrade-readiness-tool'
+        );
         $actionUrl = admin_url('admin-post.php');
-        $footerPre = __('Prefer to have someone walk you through it?', 'paypal-payments-upgrade-readiness-tool');
+        $footerPre = __(
+            'Prefer to have someone walk you through it?',
+            'paypal-payments-upgrade-readiness-tool'
+        );
         ?>
         <div class="ppcp-card ppcp-card--action">
             <div class="ppcp-card__header">
@@ -113,14 +129,20 @@ class CtaSection
 
     private function renderUpdate(): void
     {
-        $heading = __('Update WooCommerce PayPal Payments', 'paypal-payments-upgrade-readiness-tool');
+        $heading = __(
+            'Update WooCommerce PayPal Payments',
+            'paypal-payments-upgrade-readiness-tool'
+        );
         $body = __(
             'WooCommerce PayPal Payments is installed but needs updating before you can reconnect.',
             'paypal-payments-upgrade-readiness-tool'
         );
         $btnLabel = __('Update Now', 'paypal-payments-upgrade-readiness-tool');
         $actionUrl = admin_url('admin-post.php');
-        $footerPre = __('Prefer to have someone walk you through it?', 'paypal-payments-upgrade-readiness-tool');
+        $footerPre = __(
+            'Prefer to have someone walk you through it?',
+            'paypal-payments-upgrade-readiness-tool'
+        );
         ?>
         <div class="ppcp-card ppcp-card--action">
             <div class="ppcp-card__header">
@@ -145,7 +167,10 @@ class CtaSection
 
     private function renderNeedsOnboarding(): void
     {
-        $heading = __('The PayPal Payments plugin is installed', 'paypal-payments-upgrade-readiness-tool');
+        $heading = __(
+            'The PayPal Payments plugin is installed',
+            'paypal-payments-upgrade-readiness-tool'
+        );
         $body = __(
             "One last step. Connect your PayPal account to start accepting payments.",
             'paypal-payments-upgrade-readiness-tool'
@@ -156,8 +181,14 @@ class CtaSection
     private function renderInstallSuccess(string $action): void
     {
         $heading = $action === 'installed'
-            ? __('The PayPal Payments plugin is successfully installed', 'paypal-payments-upgrade-readiness-tool')
-            : __('WooCommerce PayPal Payments has been updated successfully', 'paypal-payments-upgrade-readiness-tool');
+            ? __(
+                'The PayPal Payments plugin is successfully installed',
+                'paypal-payments-upgrade-readiness-tool'
+            )
+            : __(
+                'WooCommerce PayPal Payments has been updated successfully',
+                'paypal-payments-upgrade-readiness-tool'
+            );
 
         $body = __(
             "Plugin installed successfully! One last step. You're almost there — just connect your PayPal account to start accepting payments.",
@@ -171,11 +202,18 @@ class CtaSection
     {
         $btnLabel = __('Connect your PayPal account', 'paypal-payments-upgrade-readiness-tool');
         $onboardUrl = admin_url('admin.php?page=wc-settings&tab=checkout&section=ppcp-gateway');
-        $footerPre = __('Prefer to have someone walk you through it?', 'paypal-payments-upgrade-readiness-tool');
+        $footerPre = __(
+            'Prefer to have someone walk you through it?',
+            'paypal-payments-upgrade-readiness-tool'
+        );
+        $ariaInstalled = __('Installed', 'paypal-payments-upgrade-readiness-tool');
         ?>
         <div class="ppcp-card ppcp-card--action">
             <div class="ppcp-card__header">
-                <span class="ppcp-step-badge ppcp-step-badge--check" aria-label="<?= esc_attr(__('Installed', 'paypal-payments-upgrade-readiness-tool')) ?>"></span>
+                <span
+                    class="ppcp-step-badge ppcp-step-badge--check"
+                    aria-label="<?= esc_attr($ariaInstalled) ?>"
+                ></span>
                 <span class="ppcp-card__title"><?= esc_html($heading) ?></span>
             </div>
             <p class="ppcp-card__body-text"><?= esc_html($body) ?></p>
@@ -192,12 +230,18 @@ class CtaSection
 
     private function renderLocked(): void
     {
-        $heading = __('Install the PayPal Payments plugin', 'paypal-payments-upgrade-readiness-tool');
+        $heading = __(
+            'Install the PayPal Payments plugin',
+            'paypal-payments-upgrade-readiness-tool'
+        );
         $body = __(
             'Complete step 1 first. Once your environment is updated, this step will unlock and you\'ll be able to install PayPal Payments in one click.',
             'paypal-payments-upgrade-readiness-tool'
         );
-        $btnLabel = __('Install WooCommerce PayPal Payments', 'paypal-payments-upgrade-readiness-tool');
+        $btnLabel = __(
+            'Install WooCommerce PayPal Payments',
+            'paypal-payments-upgrade-readiness-tool'
+        );
         ?>
         <div class="ppcp-card ppcp-card--action ppcp-card--locked" aria-disabled="true">
             <div class="ppcp-card__header">
@@ -215,14 +259,29 @@ class CtaSection
     private function renderActionError(string $action): void
     {
         $text = $action === 'install_failed'
-            ? __('Installation failed. Please try again or contact support.', 'paypal-payments-upgrade-readiness-tool')
-            : __('Update failed. Please try again or contact support.', 'paypal-payments-upgrade-readiness-tool');
+            ? __(
+                'Installation failed. Please try again or contact support.',
+                'paypal-payments-upgrade-readiness-tool'
+            )
+            : __(
+                'Update failed. Please try again or contact support.',
+                'paypal-payments-upgrade-readiness-tool'
+            );
 
         $heading = $action === 'install_failed'
-            ? __('Install the PayPal Payments plugin', 'paypal-payments-upgrade-readiness-tool')
-            : __('Update WooCommerce PayPal Payments', 'paypal-payments-upgrade-readiness-tool');
+            ? __(
+                'Install the PayPal Payments plugin',
+                'paypal-payments-upgrade-readiness-tool'
+            )
+            : __(
+                'Update WooCommerce PayPal Payments',
+                'paypal-payments-upgrade-readiness-tool'
+            );
 
-        $footerPre = __('Prefer to have someone walk you through it?', 'paypal-payments-upgrade-readiness-tool');
+        $footerPre = __(
+            'Prefer to have someone walk you through it?',
+            'paypal-payments-upgrade-readiness-tool'
+        );
         ?>
         <div class="ppcp-card ppcp-card--action ppcp-card--error">
             <div class="ppcp-card__header">

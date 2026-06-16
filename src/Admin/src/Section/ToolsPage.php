@@ -24,6 +24,7 @@ class ToolsPage
         IntegrationSection $integrationSection,
         CtaSection $ctaSection
     ) {
+
         $this->detector = $detector;
         $this->resolver = $resolver;
         $this->envSection = $envSection;
@@ -59,7 +60,10 @@ class ToolsPage
         $collapsed = in_array($action, ['installed', 'updated'], true);
         $hasBlockers = $this->envSection->hasBlockers();
 
-        $title = __('PayPal Payments Upgrade Readiness Tool', 'paypal-payments-upgrade-readiness-tool');
+        $title = __(
+            'PayPal Payments Upgrade Readiness Tool',
+            'paypal-payments-upgrade-readiness-tool'
+        );
         $subtitle = __(
             "Check your site's status before installing the new PayPal plugin.",
             'paypal-payments-upgrade-readiness-tool'
@@ -68,16 +72,30 @@ class ToolsPage
         <div class="wrap ppcp-wrap">
             <h1 class="wp-heading-inline"><?= esc_html($title) ?></h1>
             <p class="ppcp-subtitle"><?= esc_html($subtitle) ?></p>
-            <?php if ($scenario === Scenario::ONBOARDED) : ?>
-                <?php $this->ctaSection->renderOnboarded(); ?>
-            <?php else : ?>
-                <?php $this->renderBanner($hasBlockers, $detection); ?>
-                <div class="ppcp-cards">
-                    <?php $this->envSection->render($collapsed); ?>
-                    <?php $this->integrationSection->render($detection, $collapsed); ?>
-                    <?php $this->ctaSection->render($scenario, $action, $hasBlockers); ?>
-                </div>
-            <?php endif; ?>
+            <?php $this->renderContent($scenario, $action, $hasBlockers, $detection, $collapsed); ?>
+        </div>
+        <?php
+    }
+
+    private function renderContent(
+        string $scenario,
+        string $action,
+        bool $hasBlockers,
+        DetectionResult $detection,
+        bool $collapsed
+    ): void {
+
+        if ($scenario === Scenario::ONBOARDED) {
+            $this->ctaSection->renderOnboarded();
+            return;
+        }
+
+        $this->renderBanner($hasBlockers, $detection);
+        ?>
+        <div class="ppcp-cards">
+            <?php $this->envSection->render($collapsed); ?>
+            <?php $this->integrationSection->render($detection, $collapsed); ?>
+            <?php $this->ctaSection->render($scenario, $action, $hasBlockers); ?>
         </div>
         <?php
     }
@@ -113,7 +131,10 @@ class ToolsPage
 
     private function renderErrorBanner(): void
     {
-        $bold = __('One little thing needs your attention.', 'paypal-payments-upgrade-readiness-tool');
+        $bold = __(
+            'One little thing needs your attention.',
+            'paypal-payments-upgrade-readiness-tool'
+        );
         $body = __(
             'One or more environment requirements need updating before you can proceed. You can do it right from here.',
             'paypal-payments-upgrade-readiness-tool'
@@ -147,7 +168,9 @@ class ToolsPage
         $legacyKeys = array_values(array_filter(
             $detection->activeIntegrations(),
             static function (string $key): bool {
-                return $key !== 'current_pcp' && $key !== 'onboarded_pcp' && $key !== 'outdated_pcp';
+                return $key !== 'current_pcp'
+                    && $key !== 'onboarded_pcp'
+                    && $key !== 'outdated_pcp';
             }
         ));
 

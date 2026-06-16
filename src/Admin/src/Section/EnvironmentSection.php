@@ -34,12 +34,14 @@ class EnvironmentSection
 
     public function render(bool $collapsed = false): void
     {
-        $badgeClass = $this->hasBlockers() ? 'ppcp-step-badge--red' : 'ppcp-step-badge--green';
+        $badgeClass = $this->hasBlockers()
+            ? 'ppcp-step-badge ppcp-step-badge--red'
+            : 'ppcp-step-badge ppcp-step-badge--green';
         $heading = __('Site technical requirements', 'paypal-payments-upgrade-readiness-tool');
         ?>
         <details class="ppcp-card" <?= $collapsed ? '' : 'open' ?>>
             <summary class="ppcp-card__header">
-                <span class="ppcp-step-badge <?= esc_attr($badgeClass) ?>" aria-hidden="true">1</span>
+                <span class="<?= esc_attr($badgeClass) ?>" aria-hidden="true">1</span>
                 <span class="ppcp-card__title"><?= esc_html($heading) ?></span>
             </summary>
             <div class="ppcp-card__rows">
@@ -88,15 +90,15 @@ class EnvironmentSection
 
     private function renderStatusPill(bool $passes): void
     {
-        if ($passes) {
-            $pillClass = 'ppcp-status-pill ppcp-status-pill--ok';
-            $dotClass = 'ppcp-status-dot ppcp-status-dot--ok';
-            $label = __('Ok', 'paypal-payments-upgrade-readiness-tool');
-        } else {
-            $pillClass = 'ppcp-status-pill ppcp-status-pill--error';
-            $dotClass = 'ppcp-status-dot ppcp-status-dot--error';
-            $label = __('Needs update', 'paypal-payments-upgrade-readiness-tool');
-        }
+        $pillClass = $passes
+            ? 'ppcp-status-pill ppcp-status-pill--ok'
+            : 'ppcp-status-pill ppcp-status-pill--error';
+        $dotClass = $passes
+            ? 'ppcp-status-dot ppcp-status-dot--ok'
+            : 'ppcp-status-dot ppcp-status-dot--error';
+        $label = $passes
+            ? __('Ok', 'paypal-payments-upgrade-readiness-tool')
+            : __('Needs update', 'paypal-payments-upgrade-readiness-tool');
         ?>
         <span class="<?= esc_attr($pillClass) ?>">
             <span class="<?= esc_attr($dotClass) ?>" aria-hidden="true"></span>
@@ -146,17 +148,23 @@ class EnvironmentSection
     private function rowDescription(CompatibilityResult $result): string
     {
         if ($result->passes()) {
-            // translators: %1$s = component name, %2$s = detected version.
             return sprintf(
-                __('Your %1$s (%2$s) is up to date and fully compatible', 'paypal-payments-upgrade-readiness-tool'),
+                // translators: %1$s = component name, %2$s = detected version.
+                __(
+                    'Your %1$s (%2$s) is up to date and fully compatible',
+                    'paypal-payments-upgrade-readiness-tool'
+                ),
                 $result->component(),
                 $result->detected()
             );
         }
 
-        // translators: %1$s = component name, %2$s = detected version.
         return sprintf(
-            __('Your version (%1$s) needs updating to %2$s or higher', 'paypal-payments-upgrade-readiness-tool'),
+            // translators: %1$s = component name, %2$s = detected version.
+            __(
+                'Your version (%1$s) needs updating to %2$s or higher',
+                'paypal-payments-upgrade-readiness-tool'
+            ),
             $result->detected(),
             $result->required()
         );
@@ -164,8 +172,8 @@ class EnvironmentSection
 
     private function blockerTitle(CompatibilityResult $result): string
     {
-        // translators: %s = component name.
         return sprintf(
+            // translators: %s = component name.
             __('%s is out of date', 'paypal-payments-upgrade-readiness-tool'),
             $result->component()
         );
@@ -187,8 +195,8 @@ class EnvironmentSection
             );
         }
 
-        // translators: %1$s = component name, %2$s = required version.
         return sprintf(
+            // translators: %1$s = component name, %2$s = required version.
             __('%1$s must be %2$s or higher. Contact your hosting provider to upgrade.', 'paypal-payments-upgrade-readiness-tool'),
             $result->component(),
             $result->required()
@@ -210,8 +218,8 @@ class EnvironmentSection
 
     private function updateLabel(CompatibilityResult $result): string
     {
-        // translators: %s = component name.
         return sprintf(
+            // translators: %s = component name.
             __('Update %s now', 'paypal-payments-upgrade-readiness-tool'),
             $result->component()
         );

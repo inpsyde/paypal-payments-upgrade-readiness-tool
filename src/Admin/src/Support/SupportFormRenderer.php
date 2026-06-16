@@ -1,0 +1,85 @@
+<?php
+
+declare(strict_types=1);
+
+namespace WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Support;
+
+class SupportFormRenderer
+{
+    private string $result;
+
+    public function __construct()
+    {
+        $key = 'ppcp_support_result_' . get_current_user_id();
+        $this->result = (string) get_transient($key);
+        if ($this->result === 'contact_failed') {
+            delete_transient($key);
+        }
+    }
+
+    public function hasSent(): bool
+    {
+        return $this->result === 'contact_sent';
+    }
+
+    public function render(): void
+    {
+        if ($this->result === 'contact_sent') {
+            $this->renderSent();
+            return;
+        }
+
+        $failed = $this->result === 'contact_failed';
+        $actionUrl = admin_url('admin-post.php');
+        $adminEmail = (string) get_option('admin_email', '');
+        $triggerText = __('contact support', 'paypal-payments-upgrade-readiness-tool');
+        $labelText = __(
+            'Where should we send the reply?',
+            'paypal-payments-upgrade-readiness-tool'
+        );
+        $sendLabel = __('Send', 'paypal-payments-upgrade-readiness-tool');
+        $errorText = __(
+            'Failed to send your request. Please try again.',
+            'paypal-payments-upgrade-readiness-tool'
+        );
+        ?>
+        <details class="ppcp-support"<?= $failed ? ' open' : '' ?>>
+            <summary class="ppcp-support__trigger"><?= esc_html($triggerText) ?></summary>
+            <div class="ppcp-support__panel">
+                <?php if ($failed) : ?>
+                    <p class="ppcp-support__error"><?= esc_html($errorText) ?></p>
+                <?php endif; ?>
+                <form method="post" action="<?= esc_url($actionUrl) ?>">
+                    <?php wp_nonce_field('paypal_ppcp_contact_support') ?>
+                    <input type="hidden" name="action" value="paypal_ppcp_contact_support">
+                    <label class="ppcp-support__label">
+                        <?= esc_html($labelText) ?>
+                    </label>
+                    <div class="ppcp-support__fields">
+                        <input
+                            type="email"
+                            name="ppcp_reply_email"
+                            value="<?= esc_attr($adminEmail) ?>"
+                            class="ppcp-support__email"
+                        >
+                        <button type="submit" class="ppcp-btn ppcp-btn--outline">
+                            <?= esc_html($sendLabel) ?>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </details>
+        <?php
+    }
+
+    private function renderSent(): void
+    {
+        $text = __(
+            "We've received your request and are processing it. Check your email for next steps.",
+            'paypal-payments-upgrade-readiness-tool'
+        );
+        ?>
+        <p class="ppcp-support__sent"><?= esc_html($text) ?></p>
+        <?php
+    }
+}

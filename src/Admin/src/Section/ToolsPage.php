@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Section;
 
+use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\DetectionResult;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\LegacyIntegrationDetector;
+use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Scenario;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\ScenarioResolver;
 
 class ToolsPage
@@ -48,17 +50,135 @@ class ToolsPage
     {
         $detection = $this->detector->detect();
         $scenario = $this->resolver->resolve($detection);
-        $heading = __(
+
+        $actionKey = 'ppcp_upgrade_result_' . get_current_user_id();
+        $action = (string) get_transient($actionKey);
+        if ($action !== '') {
+            delete_transient($actionKey);
+        }
+
+        $collapsed = in_array($action, ['installed', 'updated'], true);
+        $hasBlockers = $this->envSection->hasBlockers();
+
+        $title = __(
             'PayPal Payments Upgrade Readiness Tool',
             'paypal-payments-upgrade-readiness-tool'
         );
+        $subtitle = __(
+            "Check your site's status before installing the new PayPal plugin.",
+            'paypal-payments-upgrade-readiness-tool'
+        );
         ?>
-        <div class="wrap">
-            <h1><?= esc_html($heading) ?></h1>
-            <?php $this->envSection->render(); ?>
-            <?php $this->integrationSection->render($detection); ?>
-            <?php $this->ctaSection->render($scenario); ?>
+        <div class="wrap ppcp-wrap">
+            <h1 class="wp-heading-inline"><?= esc_html($title) ?></h1>
+            <p class="ppcp-subtitle"><?= esc_html($subtitle) ?></p>
+            <?php $this->renderContent($scenario, $action, $hasBlockers, $detection, $collapsed); ?>
         </div>
         <?php
+    }
+
+    private function renderContent(
+        string $scenario,
+        string $action,
+        bool $hasBlockers,
+        DetectionResult $detection,
+        bool $collapsed
+    ): void {
+
+        if ($scenario === Scenario::ONBOARDED) {
+            $this->ctaSection->renderOnboarded();
+            return;
+        }
+
+        $this->renderBanner($hasBlockers, $detection);
+        ?>
+        <div class="ppcp-cards">
+            <?php $this->envSection->render($collapsed); ?>
+            <?php $this->integrationSection->render($detection, $collapsed); ?>
+            <?php $this->ctaSection->render($scenario, $action, $hasBlockers); ?>
+        </div>
+        <?php
+    }
+
+    private function renderBanner(bool $hasBlockers, DetectionResult $detection): void
+    {
+        if ($this->hasAlertCondition($detection)) {
+            $this->renderAlertBanner();
+            return;
+        }
+
+        if ($hasBlockers) {
+            $this->renderErrorBanner();
+            return;
+        }
+
+        $this->renderSuccessBanner();
+    }
+
+    private function renderSuccessBanner(): void
+    {
+        $bold = __('All good!', 'paypal-payments-upgrade-readiness-tool');
+        $body = __(
+            'Your site meets every requirement. You can proceed with the installation safely.',
+            'paypal-payments-upgrade-readiness-tool'
+        );
+        ?>
+        <div class="ppcp-banner ppcp-banner--success" role="status">
+            <p><strong><?= esc_html($bold) ?></strong> <?= esc_html($body) ?></p>
+        </div>
+        <?php
+    }
+
+    private function renderErrorBanner(): void
+    {
+        $bold = __(
+            'One little thing needs your attention.',
+            'paypal-payments-upgrade-readiness-tool'
+        );
+        $body = __(
+            'One or more environment requirements need updating before you can proceed. You can do it right from here.',
+            'paypal-payments-upgrade-readiness-tool'
+        );
+        ?>
+        <div class="ppcp-banner ppcp-banner--error" role="alert">
+            <p><strong><?= esc_html($bold) ?></strong> <?= esc_html($body) ?></p>
+        </div>
+        <?php
+    }
+
+    private function renderAlertBanner(): void
+    {
+        $text = __(
+            "Your setup needs a little extra care. We found multiple PayPal integrations and active subscriptions. We recommend checking with our support team before proceeding — they'll make sure everything goes smoothly.",
+            'paypal-payments-upgrade-readiness-tool'
+        );
+        $contactLabel = __('Contact support', 'paypal-payments-upgrade-readiness-tool');
+        ?>
+        <div class="ppcp-banner ppcp-banner--warning" role="alert">
+            <p>
+                <?= esc_html($text) ?>
+                <a href="#ppcp-step3-support"><?= esc_html($contactLabel) ?></a>.
+            </p>
+        </div>
+        <?php
+    }
+
+    private function hasAlertCondition(DetectionResult $detection): bool
+    {
+        $legacyKeys = array_values(array_filter(
+            $detection->activeIntegrations(),
+            static function (string $key): bool {
+                return $key !== 'current_pcp'
+                    && $key !== 'onboarded_pcp'
+                    && $key !== 'outdated_pcp';
+            }
+        ));
+
+        if (count($legacyKeys) > 1) {
+            return true;
+        }
+
+        return function_exists('is_plugin_active')
+            && is_plugin_active('woocommerce-subscriptions/woocommerce-subscriptions.php');
     }
 }

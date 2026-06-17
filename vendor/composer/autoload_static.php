@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit75f10578b5e94bb1446431d11f83f119
+class ComposerStaticInit8145cfc44360f90f9aacecb1d90f9b15
 {
     public static $prefixLengthsPsr4 = array (
         'W' =>
@@ -85,6 +85,7 @@ class ComposerStaticInit75f10578b5e94bb1446431d11f83f119
         'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Admin\\Support\\ContactController' => __DIR__ . '/../..' . '/src/Admin/src/Support/ContactController.php',
         'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Admin\\Support\\SnapshotBuilder' => __DIR__ . '/../..' . '/src/Admin/src/Support/SnapshotBuilder.php',
         'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Admin\\Support\\SupportConfig' => __DIR__ . '/../..' . '/src/Admin/src/Support/SupportConfig.php',
+        'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Admin\\Support\\SupportFormRenderer' => __DIR__ . '/../..' . '/src/Admin/src/Support/SupportFormRenderer.php',
         'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Environment\\CompatibilityChecker' => __DIR__ . '/../..' . '/src/Environment/src/CompatibilityChecker.php',
         'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Environment\\CompatibilityResult' => __DIR__ . '/../..' . '/src/Environment/src/CompatibilityResult.php',
         'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Environment\\EnvironmentModule' => __DIR__ . '/../..' . '/src/Environment/EnvironmentModule.php',
@@ -110,9 +111,9 @@ class ComposerStaticInit75f10578b5e94bb1446431d11f83f119
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit75f10578b5e94bb1446431d11f83f119::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit75f10578b5e94bb1446431d11f83f119::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit75f10578b5e94bb1446431d11f83f119::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit8145cfc44360f90f9aacecb1d90f9b15::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit8145cfc44360f90f9aacecb1d90f9b15::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit8145cfc44360f90f9aacecb1d90f9b15::$classMap;
 
         }, null, ClassLoader::class);
     }

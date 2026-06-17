@@ -36,6 +36,7 @@ return array(
     'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Admin\\Support\\ContactController' => $baseDir . '/src/Admin/src/Support/ContactController.php',
     'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Admin\\Support\\SnapshotBuilder' => $baseDir . '/src/Admin/src/Support/SnapshotBuilder.php',
     'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Admin\\Support\\SupportConfig' => $baseDir . '/src/Admin/src/Support/SupportConfig.php',
+    'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Admin\\Support\\SupportFormRenderer' => $baseDir . '/src/Admin/src/Support/SupportFormRenderer.php',
     'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Environment\\CompatibilityChecker' => $baseDir . '/src/Environment/src/CompatibilityChecker.php',
     'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Environment\\CompatibilityResult' => $baseDir . '/src/Environment/src/CompatibilityResult.php',
     'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Environment\\EnvironmentModule' => $baseDir . '/src/Environment/EnvironmentModule.php',

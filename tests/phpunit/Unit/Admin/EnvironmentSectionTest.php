@@ -6,6 +6,7 @@ namespace WooCommerce\PayPalCommerce\UpgradeReadinessTool\Tests\Unit\Admin;
 
 use Mockery;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Section\EnvironmentSection;
+use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Support\SupportFormRenderer;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Environment\CompatibilityChecker;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Environment\CompatibilityResult;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Tests\AbstractTestCase;
@@ -22,7 +23,8 @@ class EnvironmentSectionTest extends AbstractTestCase
         $checker = Mockery::mock(CompatibilityChecker::class);
         $checker->allows('check')->andReturn([]);
 
-        $section = new EnvironmentSection($checker);
+        $supportForm = Mockery::mock(SupportFormRenderer::class);
+        $section = new EnvironmentSection($checker, $supportForm);
 
         $this->assertFalse($section->hasBlockers());
     }
@@ -41,7 +43,8 @@ class EnvironmentSectionTest extends AbstractTestCase
         $checker = Mockery::mock(CompatibilityChecker::class);
         $checker->allows('check')->andReturn($results);
 
-        $section = new EnvironmentSection($checker);
+        $supportForm = Mockery::mock(SupportFormRenderer::class);
+        $section = new EnvironmentSection($checker, $supportForm);
 
         $this->assertFalse($section->hasBlockers());
     }
@@ -77,7 +80,8 @@ class EnvironmentSectionTest extends AbstractTestCase
             new CompatibilityResult('PHP', '7.2', '7.4', false),
         ]);
 
-        $section = new EnvironmentSection($checker);
+        $supportForm = Mockery::mock(SupportFormRenderer::class);
+        $section = new EnvironmentSection($checker, $supportForm);
 
         $this->assertTrue($section->hasBlockers());
     }
@@ -96,7 +100,8 @@ class EnvironmentSectionTest extends AbstractTestCase
         $checker = Mockery::mock(CompatibilityChecker::class);
         $checker->allows('check')->andReturn($results);
 
-        $section = new EnvironmentSection($checker);
+        $supportForm = Mockery::mock(SupportFormRenderer::class);
+        $section = new EnvironmentSection($checker, $supportForm);
 
         $this->assertTrue($section->hasBlockers());
     }

@@ -91,6 +91,8 @@ class ComposerStaticInit8145cfc44360f90f9aacecb1d90f9b15
         'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Environment\\EnvironmentModule' => __DIR__ . '/../..' . '/src/Environment/EnvironmentModule.php',
         'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Environment\\EnvironmentReader' => __DIR__ . '/../..' . '/src/Environment/src/EnvironmentReader.php',
         'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Environment\\RequirementsConfig' => __DIR__ . '/../..' . '/src/Environment/src/RequirementsConfig.php',
+        'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Integration\\Collision\\CollisionConfig' => __DIR__ . '/../..' . '/src/Integration/src/Collision/CollisionConfig.php',
+        'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Integration\\Collision\\CollisionDetector' => __DIR__ . '/../..' . '/src/Integration/src/Collision/CollisionDetector.php',
         'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Integration\\DetectedIntegration' => __DIR__ . '/../..' . '/src/Integration/src/DetectedIntegration.php',
         'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Integration\\DetectionResult' => __DIR__ . '/../..' . '/src/Integration/src/DetectionResult.php',
         'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Integration\\Detector\\IntegrationDetectorInterface' => __DIR__ . '/../..' . '/src/Integration/src/Detector/IntegrationDetectorInterface.php',

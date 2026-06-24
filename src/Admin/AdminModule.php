@@ -18,6 +18,7 @@ use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Support\ContactControl
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Support\SnapshotBuilder;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Support\SupportFormRenderer;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Environment\CompatibilityChecker;
+use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Collision\CollisionDetector;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\LegacyIntegrationDetector;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\ScenarioResolver;
 
@@ -28,20 +29,17 @@ class AdminModule implements ServiceModule, ExecutableModule
     public function services(): array
     {
         return [
-            SupportFormRenderer::class => static function (): SupportFormRenderer {
-                return new SupportFormRenderer();
-            },
             EnvironmentSection::class => static function (ContainerInterface $c): EnvironmentSection {
                 return new EnvironmentSection(
                     $c->get(CompatibilityChecker::class),
-                    $c->get(SupportFormRenderer::class)
+                    new SupportFormRenderer('environment')
                 );
             },
-            CtaSection::class => static function (ContainerInterface $c): CtaSection {
-                return new CtaSection($c->get(SupportFormRenderer::class));
+            CtaSection::class => static function (): CtaSection {
+                return new CtaSection(new SupportFormRenderer('cta'));
             },
-            IntegrationSection::class => static function (ContainerInterface $c): IntegrationSection {
-                return new IntegrationSection($c->get(SupportFormRenderer::class));
+            IntegrationSection::class => static function (): IntegrationSection {
+                return new IntegrationSection(new SupportFormRenderer('integration'));
             },
             PluginInstaller::class => static function (): PluginInstaller {
                 require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
@@ -70,6 +68,7 @@ class AdminModule implements ServiceModule, ExecutableModule
                 return new ToolsPage(
                     $c->get(LegacyIntegrationDetector::class),
                     $c->get(ScenarioResolver::class),
+                    $c->get(CollisionDetector::class),
                     $c->get(EnvironmentSection::class),
                     $c->get(IntegrationSection::class),
                     $c->get(CtaSection::class)
@@ -115,17 +114,24 @@ class AdminModule implements ServiceModule, ExecutableModule
                     [],
                     '1.0.0'
                 );
+                wp_enqueue_script(
+                    'ppcp-upgrade-tools',
+                    $pluginUrl . 'assets/js/index.js',
+                    [],
+                    '1.0.0',
+                    true
+                );
             }
         );
 
         /**
-         * Prepends a "Settings" link to this plugin's row on the Plugins screen.
+         * Prepends an "Upgrade Assistant" link to this plugin's row on the Plugins screen.
          */
         add_filter(
             'plugin_action_links_' . $basename,
             static function (array $links): array {
                 $url = admin_url('tools.php?page=paypal-ppcp-upgrade-readiness');
-                $label = __('Settings', 'paypal-payments-upgrade-readiness-tool');
+                $label = __('Upgrade Assistant', 'paypal-payments-upgrade-readiness-tool');
                 $link = '<a href="' . esc_url($url) . '">' . esc_html($label) . '</a>';
                 return array_merge(['settings' => $link], $links);
             }

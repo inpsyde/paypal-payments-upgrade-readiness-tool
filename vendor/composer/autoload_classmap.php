@@ -42,6 +42,8 @@ return array(
     'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Environment\\EnvironmentModule' => $baseDir . '/src/Environment/EnvironmentModule.php',
     'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Environment\\EnvironmentReader' => $baseDir . '/src/Environment/src/EnvironmentReader.php',
     'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Environment\\RequirementsConfig' => $baseDir . '/src/Environment/src/RequirementsConfig.php',
+    'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Integration\\Collision\\CollisionConfig' => $baseDir . '/src/Integration/src/Collision/CollisionConfig.php',
+    'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Integration\\Collision\\CollisionDetector' => $baseDir . '/src/Integration/src/Collision/CollisionDetector.php',
     'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Integration\\DetectedIntegration' => $baseDir . '/src/Integration/src/DetectedIntegration.php',
     'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Integration\\DetectionResult' => $baseDir . '/src/Integration/src/DetectionResult.php',
     'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Integration\\Detector\\IntegrationDetectorInterface' => $baseDir . '/src/Integration/src/Detector/IntegrationDetectorInterface.php',

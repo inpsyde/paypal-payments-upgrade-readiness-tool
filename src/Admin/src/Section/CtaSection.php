@@ -41,6 +41,47 @@ class CtaSection
         $this->renderInstall();
     }
 
+    /**
+     * @param list<string> $collisions
+     */
+    public function renderCollision(array $collisions): void
+    {
+        $count = count($collisions);
+        $heading = $count === 1
+            ? __('Incompatible plugin detected', 'paypal-payments-upgrade-readiness-tool')
+            : __('Incompatible plugins detected', 'paypal-payments-upgrade-readiness-tool');
+        $body = __(
+            'One or more active plugins are known to conflict with PayPal Payments. Contact support before proceeding to ensure a smooth and safe installation.',
+            'paypal-payments-upgrade-readiness-tool'
+        );
+        $footerPre = __(
+            'Our support team can help you resolve these conflicts.',
+            'paypal-payments-upgrade-readiness-tool'
+        );
+        $ariaWarning = __('Warning', 'paypal-payments-upgrade-readiness-tool');
+        ?>
+        <div class="ppcp-card ppcp-card--warning">
+            <div class="ppcp-card__header">
+                <span
+                    class="ppcp-step-badge ppcp-step-badge--amber"
+                    aria-label="<?= esc_attr($ariaWarning) ?>"
+                >3</span>
+                <span class="ppcp-card__title"><?= esc_html($heading) ?></span>
+            </div>
+            <p class="ppcp-card__body-text"><?= esc_html($body) ?></p>
+            <ul class="ppcp-collision-list">
+                <?php foreach ($collisions as $name) : ?>
+                    <li><?= esc_html($name) ?></li>
+                <?php endforeach; ?>
+            </ul>
+            <div class="ppcp-card__footer">
+                <span><?= esc_html($footerPre) ?> </span>
+                <?php $this->supportForm->render(); ?>
+            </div>
+        </div>
+        <?php
+    }
+
     public function renderOnboarded(): void
     {
         $title = __(

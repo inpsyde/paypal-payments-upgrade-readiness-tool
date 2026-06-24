@@ -17,7 +17,10 @@ class IntegrationSection
         $this->supportForm = $supportForm;
     }
 
-    public function render(DetectionResult $detection, bool $collapsed = false): void
+    /**
+     * @param list<string> $collisions
+     */
+    public function render(DetectionResult $detection, bool $collapsed = false, array $collisions = []): void
     {
         $heading = __('Your current PayPal setup', 'paypal-payments-upgrade-readiness-tool');
         $displayIntegrations = $this->displayIntegrations($detection);
@@ -29,6 +32,7 @@ class IntegrationSection
             </summary>
             <div class="ppcp-card__rows">
                 <?php $this->renderIntegrationRows($displayIntegrations); ?>
+                <?php $this->renderCollisionRows($collisions); ?>
             </div>
             <?php $this->renderFooter(); ?>
         </details>
@@ -100,20 +104,56 @@ class IntegrationSection
         <?php
     }
 
+    /** @param list<string> $collisions */
+    private function renderCollisionRows(array $collisions): void
+    {
+        foreach ($collisions as $name) {
+            $this->renderCollisionRow($name);
+        }
+    }
+
+    private function renderCollisionRow(string $name): void
+    {
+        $status = __(
+            'Incompatible with PayPal Payments',
+            'paypal-payments-upgrade-readiness-tool'
+        );
+        $conflictLabel = __('Conflict', 'paypal-payments-upgrade-readiness-tool');
+        ?>
+        <div class="ppcp-card__row">
+            <div class="ppcp-card__row-left">
+                <span class="ppcp-row-icon ppcp-row-icon--fail" aria-hidden="true"></span>
+                <div class="ppcp-row-text">
+                    <span class="ppcp-row-label"><?= esc_html($name) ?></span>
+                    <span class="ppcp-row-desc"><?= esc_html($status) ?></span>
+                </div>
+            </div>
+            <div class="ppcp-card__row-right">
+                <span class="ppcp-status-pill ppcp-status-pill--error">
+                    <span class="ppcp-status-dot ppcp-status-dot--error" aria-hidden="true"></span>
+                    <span><?= esc_html($conflictLabel) ?></span>
+                </span>
+            </div>
+        </div>
+        <?php
+    }
+
     private function renderFooter(): void
     {
         $preText = __(
             "Think you have a PayPal plugin that isn't showing up here?",
             'paypal-payments-upgrade-readiness-tool'
         );
-        $learnUrl = '#';
+        $learnUrl = 'https://woocommerce.com/document/woocommerce-paypal-payments/upgrade-readiness-tool/';
         $learnLabel = __('Learn why', 'paypal-payments-upgrade-readiness-tool');
         $orText = __('or', 'paypal-payments-upgrade-readiness-tool');
         ?>
         <div class="ppcp-card__footer">
             <span>
                 <?= esc_html($preText) ?>
-                <a href="<?= esc_url($learnUrl) ?>"><?= esc_html($learnLabel) ?></a>
+                <a href="<?= esc_url($learnUrl) ?>" target="_blank" rel="noopener noreferrer">
+                    <?= esc_html($learnLabel) ?>
+                </a>
                 <?= esc_html($orText) ?>
             </span>
             <?php $this->supportForm->render(); ?>

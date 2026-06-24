@@ -8,8 +8,7 @@ class IntegrationConfig
 {
     public static function outdatedPcpBefore(): string
     {
-        // TODO: confirm the minimum acceptable PCP version with the team.
-        return '4.0.3';
+        return '4.1.0';
     }
 
     public static function pcpPluginFile(): string

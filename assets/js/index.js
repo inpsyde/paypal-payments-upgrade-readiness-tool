@@ -1,0 +1,1 @@
+(()=>{"use strict";document.querySelectorAll('.ppcp-support__consent input[type="checkbox"]').forEach((e=>{const t=e.closest("form"),c=t&&t.querySelector('button[type="submit"]');c&&(c.disabled=!e.checked,e.addEventListener("change",(()=>{c.disabled=!e.checked})))}))})();

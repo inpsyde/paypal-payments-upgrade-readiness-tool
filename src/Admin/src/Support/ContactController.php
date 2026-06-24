@@ -28,6 +28,18 @@ class ContactController
             );
         }
 
+        $formId = sanitize_key(
+            wp_unslash(isset($_POST['ppcp_form_id']) ? (string) $_POST['ppcp_form_id'] : '')
+        );
+
+        $consent = sanitize_text_field(
+            wp_unslash(isset($_POST['ppcp_consent']) ? (string) $_POST['ppcp_consent'] : '')
+        );
+        if ($consent !== '1') {
+            wp_safe_redirect(admin_url('tools.php?page=paypal-ppcp-upgrade-readiness'));
+            exit;
+        }
+
         $replyTo = sanitize_email(
             wp_unslash(isset($_POST['ppcp_reply_email']) ? (string) $_POST['ppcp_reply_email'] : '')
         );
@@ -36,10 +48,14 @@ class ContactController
         }
 
         $sent = $this->sendEmail($replyTo);
-        $result = $sent ? 'contact_sent' : 'contact_failed';
-        $ttl = $sent ? 5 * DAY_IN_SECONDS : 60;
-        set_transient('ppcp_support_result_' . get_current_user_id(), $result, $ttl);
+        $userId = get_current_user_id();
+        if ($sent) {
+            set_transient('ppcp_support_result_' . $userId, 'contact_sent', 5 * DAY_IN_SECONDS);
+            wp_safe_redirect(admin_url('tools.php?page=paypal-ppcp-upgrade-readiness'));
+            exit;
+        }
 
+        set_transient('ppcp_support_result_' . $userId . '_' . $formId, 'contact_failed', 60);
         wp_safe_redirect(admin_url('tools.php?page=paypal-ppcp-upgrade-readiness'));
         exit;
     }
@@ -47,9 +63,10 @@ class ContactController
     private function sendEmail(string $replyTo): bool
     {
         $snapshotFile = $this->writeTempFile('ppcp-snapshot.txt', $this->builder->build());
-        $healthFile = $this->writeTempFile('site-health.txt', $this->builder->buildSiteHealth());
+        $wcStatus = $this->builder->buildWooCommerceStatus();
+        $statusFile = $this->writeTempFile('wc-status.txt', $wcStatus);
 
-        $attachments = array_values(array_filter([$snapshotFile, $healthFile]));
+        $attachments = array_values(array_filter([$snapshotFile, $statusFile]));
 
         $subject = sprintf(
             'PayPal Payments Upgrade Readiness — Support Request from %s',
@@ -57,7 +74,7 @@ class ContactController
         );
         $body = sprintf(
             "A merchant has requested support.\n\nSite: %s\nReply-To: %s\n\n"
-                . 'See attached files for environment snapshot and site health info.',
+                . 'See attached files for environment snapshot and WooCommerce system status.',
             get_bloginfo('url'),
             $replyTo
         );

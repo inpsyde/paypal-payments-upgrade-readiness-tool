@@ -4,7 +4,7 @@ Companion plugin for [WooCommerce PayPal Payments](https://woocommerce.com/produ
 
 | Aspect     | Value                                |
 |------------|--------------------------------------|
-| PHP        | 7.4+ (production) / 8.1+ (development) |
+| PHP        | 7.2+ (production) / 8.1+ (development) |
 | Local env  | [DDEV](https://ddev.com/)            |
 | Code style | Syde-Extra (PHPCS) + PHPStan level 8 |
 | JS / CSS   | None - pure back-end plugin          |

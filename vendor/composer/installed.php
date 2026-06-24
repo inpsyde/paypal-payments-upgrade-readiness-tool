@@ -3,7 +3,7 @@
         'name' => 'syde/paypal-payments-upgrade-readiness-tool',
         'pretty_version' => 'dev-develop',
         'version' => 'dev-develop',
-        'reference' => 'd8bae86b11186ad0a77e49cdcd481142bef8ea03',
+        'reference' => 'ae9578bc2f76641257d942094fd05e9cbb0d864d',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -31,7 +31,7 @@
         'syde/paypal-payments-upgrade-readiness-tool' => array(
             'pretty_version' => 'dev-develop',
             'version' => 'dev-develop',
-            'reference' => 'd8bae86b11186ad0a77e49cdcd481142bef8ea03',
+            'reference' => 'ae9578bc2f76641257d942094fd05e9cbb0d864d',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

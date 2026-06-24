@@ -106,7 +106,7 @@ class IntegrationSection
             "Think you have a PayPal plugin that isn't showing up here?",
             'paypal-payments-upgrade-readiness-tool'
         );
-        $learnUrl = '#';
+        $learnUrl = 'https://woocommerce.com/document/woocommerce-paypal-payments/upgrade-readiness-tool/';
         $learnLabel = __('Learn why', 'paypal-payments-upgrade-readiness-tool');
         $orText = __('or', 'paypal-payments-upgrade-readiness-tool');
         ?>

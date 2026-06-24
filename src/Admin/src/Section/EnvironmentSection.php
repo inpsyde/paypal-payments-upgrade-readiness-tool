@@ -130,7 +130,7 @@ class EnvironmentSection
 
     private function renderFooter(): void
     {
-        $docUrl = '#';
+        $docUrl = 'https://woocommerce.com/document/woocommerce-paypal-payments/upgrade-readiness-tool/';
         $docLabel = __('Read the documentation', 'paypal-payments-upgrade-readiness-tool');
         $preText = __(
             'Not sure what one of these means?',

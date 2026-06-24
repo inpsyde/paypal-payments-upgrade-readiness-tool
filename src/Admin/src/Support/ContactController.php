@@ -51,9 +51,10 @@ class ContactController
     private function sendEmail(string $replyTo): bool
     {
         $snapshotFile = $this->writeTempFile('ppcp-snapshot.txt', $this->builder->build());
-        $healthFile = $this->writeTempFile('site-health.txt', $this->builder->buildSiteHealth());
+        $wcStatus = $this->builder->buildWooCommerceStatus();
+        $statusFile = $this->writeTempFile('wc-status.txt', $wcStatus);
 
-        $attachments = array_values(array_filter([$snapshotFile, $healthFile]));
+        $attachments = array_values(array_filter([$snapshotFile, $statusFile]));
 
         $subject = sprintf(
             'PayPal Payments Upgrade Readiness — Support Request from %s',
@@ -61,7 +62,7 @@ class ContactController
         );
         $body = sprintf(
             "A merchant has requested support.\n\nSite: %s\nReply-To: %s\n\n"
-                . 'See attached files for environment snapshot and site health info.',
+                . 'See attached files for environment snapshot and WooCommerce system status.',
             get_bloginfo('url'),
             $replyTo
         );

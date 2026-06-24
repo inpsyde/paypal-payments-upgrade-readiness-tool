@@ -75,25 +75,34 @@ class SnapshotBuilder
         return implode("\n", $lines) . "\n";
     }
 
-    public function buildSiteHealth(): string
+    public function buildWooCommerceStatus(): string
     {
-        require_once ABSPATH . 'wp-admin/includes/class-wp-debug-data.php';
-
-        $sections = \WP_Debug_Data::debug_data();
+        $request = new \WP_REST_Request('GET', '/wc/v3/system_status');
+        $response = rest_do_request($request);
 
         $lines = [
-            '=== WordPress Site Health ===',
+            '=== WooCommerce System Status ===',
             'Generated: ' . gmdate('Y-m-d H:i:s') . ' UTC',
             '',
         ];
 
-        foreach ($sections as $section) {
-            if (!is_array($section)) {
-                continue;
+        if ($response->is_error()) {
+            $lines[] = 'Status: Unable to retrieve.';
+            return implode("\n", $lines);
+        }
+
+        $rawData = rest_get_server()->response_to_data($response, false);
+        $sections = is_array($rawData) ? $rawData : [];
+
+        foreach ($sections as $sectionKey => $fields) {
+            $lines[] = '### ' . (string) $sectionKey;
+            if (is_array($fields)) {
+                foreach ($fields as $fieldKey => $value) {
+                    $encoded = is_array($value) ? (string) wp_json_encode($value) : (string) $value;
+                    $lines[] = (string) $fieldKey . ': ' . $encoded;
+                }
             }
-            foreach ($this->formatHealthSection($section) as $line) {
-                $lines[] = $line;
-            }
+            $lines[] = '';
         }
 
         return implode("\n", $lines);
@@ -105,47 +114,5 @@ class SnapshotBuilder
             return 'Installed (outdated)';
         }
         return 'Active';
-    }
-
-    /**
-     * @param array<mixed> $section
-     * @return list<string>
-     */
-    private function formatHealthSection(array $section): array
-    {
-        $label = isset($section['label']) && is_string($section['label'])
-            ? $section['label']
-            : '';
-        $fields = isset($section['fields']) && is_array($section['fields'])
-            ? $section['fields']
-            : [];
-
-        $lines = ['### ' . $label];
-        foreach ($fields as $field) {
-            if (!is_array($field)) {
-                continue;
-            }
-            $lines[] = $this->formatHealthField($field);
-        }
-        $lines[] = '';
-        return $lines;
-    }
-
-    /**
-     * @param array<mixed> $field
-     */
-    private function formatHealthField(array $field): string
-    {
-        $label = isset($field['label']) && is_string($field['label'])
-            ? $field['label']
-            : '';
-        $raw = array_key_exists('value', $field) ? $field['value'] : '';
-        if (array_key_exists('debug', $field)) {
-            $raw = $field['debug'];
-        }
-        if (is_array($raw)) {
-            return $label . ': ' . implode(', ', array_map('strval', $raw));
-        }
-        return $label . ': ' . (string) $raw;
     }
 }

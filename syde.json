@@ -39,13 +39,15 @@
             "copyrightAndLicenseText": "This package is [free software](https:\/\/www.gnu.org\/philosophy\/free-sw.en.html) distributed under\nthe terms of the GNU General Public License version 2 or (at your option) any later version. For the\nfull license, see [LICENSE](.\/LICENSE)."
         },
         "setup-php": {
-            "phpVersion": "7.4",
+            "phpVersion": "7.2",
             "privatePackagist": true,
             "composerName": "syde\/paypal-payments-upgrade-readiness-tool",
             "composerType": "wordpress-plugin",
             "composerNamespace": "WooCommerce\\\\PayPalCommerce\\\\UpgradeReadinessTool",
             "phpNamespace": "WooCommerce\\PayPalCommerce\\UpgradeReadinessTool",
             "phpVersionMatrix": [
+                "7.2",
+                "7.3",
                 "7.4",
                 "8.0",
                 "8.1",

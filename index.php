@@ -14,10 +14,10 @@
  * Text Domain:       paypal-payments-upgrade-readiness-tool
  * Domain Path:       /languages
  * Requires Plugins:  woocommerce
- * Requires at least: 6.5
- * Requires PHP:      7.4
- * WC requires at least: 8.8
- * WC tested up to:   9.5
+ * Requires at least: 6.0
+ * Requires PHP:      7.2
+ * WC requires at least: 5.5
+ * WC tested up to:   10.6
  *
  * @phpcs:enable
  */

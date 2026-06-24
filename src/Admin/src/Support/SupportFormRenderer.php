@@ -12,10 +12,18 @@ class SupportFormRenderer
     public function __construct(string $formId)
     {
         $this->formId = $formId;
-        $key = 'ppcp_support_result_' . get_current_user_id() . '_' . $this->formId;
-        $this->result = (string) get_transient($key);
+        $userId = get_current_user_id();
+        $sharedKey = 'ppcp_support_result_' . $userId;
+        $perFormKey = $sharedKey . '_' . $this->formId;
+
+        if (get_transient($sharedKey) === 'contact_sent') {
+            $this->result = 'contact_sent';
+            return;
+        }
+
+        $this->result = (string) get_transient($perFormKey);
         if ($this->result === 'contact_failed') {
-            delete_transient($key);
+            delete_transient($perFormKey);
         }
     }
 

@@ -39,11 +39,14 @@ class ContactController
         }
 
         $sent = $this->sendEmail($replyTo);
-        $result = $sent ? 'contact_sent' : 'contact_failed';
-        $ttl = $sent ? 5 * DAY_IN_SECONDS : 60;
-        $transientKey = 'ppcp_support_result_' . get_current_user_id() . '_' . $formId;
-        set_transient($transientKey, $result, $ttl);
+        $userId = get_current_user_id();
+        if ($sent) {
+            set_transient('ppcp_support_result_' . $userId, 'contact_sent', 5 * DAY_IN_SECONDS);
+            wp_safe_redirect(admin_url('tools.php?page=paypal-ppcp-upgrade-readiness'));
+            exit;
+        }
 
+        set_transient('ppcp_support_result_' . $userId . '_' . $formId, 'contact_failed', 60);
         wp_safe_redirect(admin_url('tools.php?page=paypal-ppcp-upgrade-readiness'));
         exit;
     }

@@ -28,20 +28,17 @@ class AdminModule implements ServiceModule, ExecutableModule
     public function services(): array
     {
         return [
-            SupportFormRenderer::class => static function (): SupportFormRenderer {
-                return new SupportFormRenderer();
-            },
             EnvironmentSection::class => static function (ContainerInterface $c): EnvironmentSection {
                 return new EnvironmentSection(
                     $c->get(CompatibilityChecker::class),
-                    $c->get(SupportFormRenderer::class)
+                    new SupportFormRenderer('environment')
                 );
             },
-            CtaSection::class => static function (ContainerInterface $c): CtaSection {
-                return new CtaSection($c->get(SupportFormRenderer::class));
+            CtaSection::class => static function (): CtaSection {
+                return new CtaSection(new SupportFormRenderer('cta'));
             },
-            IntegrationSection::class => static function (ContainerInterface $c): IntegrationSection {
-                return new IntegrationSection($c->get(SupportFormRenderer::class));
+            IntegrationSection::class => static function (): IntegrationSection {
+                return new IntegrationSection(new SupportFormRenderer('integration'));
             },
             PluginInstaller::class => static function (): PluginInstaller {
                 require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';

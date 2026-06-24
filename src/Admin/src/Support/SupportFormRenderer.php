@@ -6,11 +6,13 @@ namespace WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Support;
 
 class SupportFormRenderer
 {
+    private string $formId;
     private string $result;
 
-    public function __construct()
+    public function __construct(string $formId)
     {
-        $key = 'ppcp_support_result_' . get_current_user_id();
+        $this->formId = $formId;
+        $key = 'ppcp_support_result_' . get_current_user_id() . '_' . $this->formId;
         $this->result = (string) get_transient($key);
         if ($this->result === 'contact_failed') {
             delete_transient($key);
@@ -38,20 +40,17 @@ class SupportFormRenderer
             'paypal-payments-upgrade-readiness-tool'
         );
         $sendLabel = __('Send', 'paypal-payments-upgrade-readiness-tool');
-        $errorText = __(
-            'Failed to send your request. Please try again.',
-            'paypal-payments-upgrade-readiness-tool'
-        );
         ?>
         <details class="ppcp-support"<?= $failed ? ' open' : '' ?>>
             <summary class="ppcp-support__trigger"><?= esc_html($triggerText) ?></summary>
             <div class="ppcp-support__panel">
                 <?php if ($failed) : ?>
-                    <p class="ppcp-support__error"><?= esc_html($errorText) ?></p>
+                    <?php $this->renderError(); ?>
                 <?php endif; ?>
                 <form method="post" action="<?= esc_url($actionUrl) ?>">
                     <?php wp_nonce_field('paypal_ppcp_contact_support') ?>
                     <input type="hidden" name="action" value="paypal_ppcp_contact_support">
+                    <input type="hidden" name="ppcp_form_id" value="<?= esc_attr($this->formId) ?>">
                     <label class="ppcp-support__label">
                         <?= esc_html($labelText) ?>
                     </label>
@@ -69,6 +68,21 @@ class SupportFormRenderer
                 </form>
             </div>
         </details>
+        <?php
+    }
+
+    private function renderError(): void
+    {
+        $errorText = __(
+            'Failed to send your request. Contact support directly at',
+            'paypal-payments-upgrade-readiness-tool'
+        );
+        $supportEmail = SupportConfig::recipientEmail();
+        ?>
+        <p class="ppcp-support__error">
+            <?= esc_html($errorText) ?>
+            <a href="mailto:<?= esc_attr($supportEmail) ?>"><?= esc_html($supportEmail) ?></a>
+        </p>
         <?php
     }
 

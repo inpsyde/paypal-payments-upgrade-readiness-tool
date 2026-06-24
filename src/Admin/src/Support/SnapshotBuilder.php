@@ -98,7 +98,7 @@ class SnapshotBuilder
             $lines[] = '### ' . (string) $sectionKey;
             if (is_array($fields)) {
                 foreach ($fields as $fieldKey => $value) {
-                    $encoded = is_array($value) ? (string) wp_json_encode($value) : (string) $value;
+                    $encoded = is_scalar($value) ? (string) $value : (string) wp_json_encode($value);
                     $lines[] = (string) $fieldKey . ': ' . $encoded;
                 }
             }

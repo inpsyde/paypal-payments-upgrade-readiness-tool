@@ -139,7 +139,13 @@ class EnvironmentSection
         $orText = __('or', 'paypal-payments-upgrade-readiness-tool');
         ?>
         <div class="ppcp-card__footer">
-            <span><?= esc_html($preText) ?> <a href="<?= esc_url($docUrl) ?>"><?= esc_html($docLabel) ?></a> <?= esc_html($orText) ?> </span>
+            <span>
+                <?= esc_html($preText) ?>
+                <a href="<?= esc_url($docUrl) ?>" target="_blank" rel="noopener noreferrer">
+                    <?= esc_html($docLabel) ?>
+                </a>
+                <?= esc_html($orText) ?>
+            </span>
             <?php $this->supportForm->render(); ?>
         </div>
         <?php

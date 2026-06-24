@@ -113,7 +113,9 @@ class IntegrationSection
         <div class="ppcp-card__footer">
             <span>
                 <?= esc_html($preText) ?>
-                <a href="<?= esc_url($learnUrl) ?>"><?= esc_html($learnLabel) ?></a>
+                <a href="<?= esc_url($learnUrl) ?>" target="_blank" rel="noopener noreferrer">
+                    <?= esc_html($learnLabel) ?>
+                </a>
                 <?= esc_html($orText) ?>
             </span>
             <?php $this->supportForm->render(); ?>

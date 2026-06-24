@@ -23,7 +23,7 @@ class CompatibilityCheckerTest extends AbstractTestCase
         $reader->allows('read')->andReturn([
             'php' => '8.1',
             'wp' => '6.6',
-            'woocommerce' => '9.0',
+            'woocommerce' => '9.7',
         ]);
 
         $results = (new CompatibilityChecker($reader))->check();
@@ -63,7 +63,7 @@ class CompatibilityCheckerTest extends AbstractTestCase
         $this->assertSame('6.5', $results[1]->required());
 
         $this->assertSame($woocommerce, $results[2]->detected());
-        $this->assertSame('8.8', $results[2]->required());
+        $this->assertSame('9.6', $results[2]->required());
     }
 
     /**
@@ -72,8 +72,8 @@ class CompatibilityCheckerTest extends AbstractTestCase
     public function versionMetadataProvider(): array
     {
         return [
-            'all above minimum' => ['8.1', '6.6', '9.0'],
-            'all at minimum' => ['7.4', '6.5', '8.8'],
+            'all above minimum' => ['8.1', '6.6', '9.7'],
+            'all at minimum' => ['7.4', '6.5', '9.6'],
             'all below minimum' => ['7.3', '6.4', '8.7'],
         ];
     }
@@ -111,9 +111,9 @@ class CompatibilityCheckerTest extends AbstractTestCase
     public function passingVersionSetsProvider(): array
     {
         return [
-            'all well above minimum' => ['8.1', '6.6', '9.0'],
-            'all exactly at minimum' => ['7.4', '6.5', '8.8'],
-            'patch version above minimum' => ['7.4.1', '6.5.1', '8.8.1'],
+            'all well above minimum' => ['8.1', '6.6', '9.7'],
+            'all exactly at minimum' => ['7.4', '6.5', '9.6'],
+            'patch version above minimum' => ['7.4.1', '6.5.1', '9.6.1'],
         ];
     }
 
@@ -153,8 +153,8 @@ class CompatibilityCheckerTest extends AbstractTestCase
     public function singleFailureProvider(): array
     {
         return [
-            'PHP below minimum, others pass' => ['7.3', '6.6', '9.0', false, true, true],
-            'WordPress below minimum, others pass' => ['8.1', '6.4', '9.0', true, false, true],
+            'PHP below minimum, others pass' => ['7.3', '6.6', '9.7', false, true, true],
+            'WordPress below minimum, others pass' => ['8.1', '6.4', '9.7', true, false, true],
             'WooCommerce below minimum, others pass' => ['8.1', '6.6', '8.7', true, true, false],
         ];
     }

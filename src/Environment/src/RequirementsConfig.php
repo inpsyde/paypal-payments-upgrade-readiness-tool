@@ -14,7 +14,7 @@ class RequirementsConfig
         return [
             'php' => '7.4',
             'wp' => '6.5',
-            'woocommerce' => '8.8',
+            'woocommerce' => '9.6',
         ];
     }
 }

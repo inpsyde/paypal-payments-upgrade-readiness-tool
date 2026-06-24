@@ -112,6 +112,13 @@ class AdminModule implements ServiceModule, ExecutableModule
                     [],
                     '1.0.0'
                 );
+                wp_enqueue_script(
+                    'ppcp-upgrade-tools',
+                    $pluginUrl . 'assets/js/index.js',
+                    [],
+                    '1.0.0',
+                    true
+                );
             }
         );
 

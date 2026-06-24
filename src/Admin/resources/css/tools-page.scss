@@ -486,6 +486,7 @@ $color-amber-bg:      rgba(240, 184, 73, 0.1);
     flex-direction: row;
     gap: 8px;
     align-items: center;
+    max-width: 320px;
 }
 
 .ppcp-support__email {

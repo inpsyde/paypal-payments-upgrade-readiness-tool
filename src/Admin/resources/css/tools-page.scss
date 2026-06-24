@@ -110,6 +110,10 @@ $color-amber-bg:      rgba(240, 184, 73, 0.1);
         opacity: 0.2;
         pointer-events: none;
     }
+
+    &--warning {
+        background: $color-amber-bg;
+    }
 }
 
 // Card header (also the <summary> for collapsible cards)
@@ -164,6 +168,11 @@ $color-amber-bg:      rgba(240, 184, 73, 0.1);
     &--blue {
         background: $color-blue;
         color: #fff;
+    }
+
+    &--amber {
+        background: $color-amber-bg;
+        color: $color-amber;
     }
 
     // Checkmark badge for installed/complete states
@@ -528,4 +537,13 @@ $color-amber-bg:      rgba(240, 184, 73, 0.1);
     line-height: 16px;
     color: #646970;
     font-style: italic;
+}
+
+.ppcp-collision-list {
+    list-style: disc;
+    margin: 0 0 8px 16px;
+    padding: 0;
+    font-size: 13px;
+    line-height: 20px;
+    color: $color-text;
 }

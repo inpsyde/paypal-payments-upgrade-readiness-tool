@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Section;
 
+use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Collision\CollisionDetector;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\DetectionResult;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\LegacyIntegrationDetector;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Scenario;
@@ -13,6 +14,7 @@ class ToolsPage
 {
     private LegacyIntegrationDetector $detector;
     private ScenarioResolver $resolver;
+    private CollisionDetector $collisionDetector;
     private EnvironmentSection $envSection;
     private IntegrationSection $integrationSection;
     private CtaSection $ctaSection;
@@ -20,6 +22,7 @@ class ToolsPage
     public function __construct(
         LegacyIntegrationDetector $detector,
         ScenarioResolver $resolver,
+        CollisionDetector $collisionDetector,
         EnvironmentSection $envSection,
         IntegrationSection $integrationSection,
         CtaSection $ctaSection
@@ -27,6 +30,7 @@ class ToolsPage
 
         $this->detector = $detector;
         $this->resolver = $resolver;
+        $this->collisionDetector = $collisionDetector;
         $this->envSection = $envSection;
         $this->integrationSection = $integrationSection;
         $this->ctaSection = $ctaSection;
@@ -49,7 +53,8 @@ class ToolsPage
     public function render(): void
     {
         $detection = $this->detector->detect();
-        $scenario = $this->resolver->resolve($detection);
+        $collisions = $this->collisionDetector->detect();
+        $scenario = $this->resolveScenario($detection, $collisions);
 
         $actionKey = 'ppcp_upgrade_result_' . get_current_user_id();
         $action = (string) get_transient($actionKey);
@@ -72,17 +77,31 @@ class ToolsPage
         <div class="wrap ppcp-wrap">
             <h1 class="wp-heading-inline"><?= esc_html($title) ?></h1>
             <p class="ppcp-subtitle"><?= esc_html($subtitle) ?></p>
-            <?php $this->renderContent($scenario, $action, $hasBlockers, $detection, $collapsed); ?>
+            <?php
+            $this->renderContent($scenario, $action, $hasBlockers, $detection, $collapsed, $collisions);
+            ?>
         </div>
         <?php
     }
 
+    /** @param list<string> $collisions */
+    private function resolveScenario(DetectionResult $detection, array $collisions): string
+    {
+        $scenario = $this->resolver->resolve($detection);
+        if ($collisions !== [] && $scenario !== Scenario::ONBOARDED) {
+            return Scenario::COLLISION;
+        }
+        return $scenario;
+    }
+
+    /** @param list<string> $collisions */
     private function renderContent(
         string $scenario,
         string $action,
         bool $hasBlockers,
         DetectionResult $detection,
-        bool $collapsed
+        bool $collapsed,
+        array $collisions
     ): void {
 
         if ($scenario === Scenario::ONBOARDED) {
@@ -90,20 +109,42 @@ class ToolsPage
             return;
         }
 
-        $this->renderBanner($hasBlockers, $detection);
+        $this->renderBanner($hasBlockers, $detection, $collisions);
         ?>
         <div class="ppcp-cards">
             <?php $this->envSection->render($collapsed); ?>
-            <?php $this->integrationSection->render($detection, $collapsed); ?>
-            <?php $this->ctaSection->render($scenario, $action, $hasBlockers); ?>
+            <?php $this->integrationSection->render($detection, $collapsed, $collisions); ?>
+            <?php $this->renderCtaCard($scenario, $action, $hasBlockers, $collisions); ?>
         </div>
         <?php
     }
 
-    private function renderBanner(bool $hasBlockers, DetectionResult $detection): void
+    /** @param list<string> $collisions */
+    private function renderCtaCard(
+        string $scenario,
+        string $action,
+        bool $hasBlockers,
+        array $collisions
+    ): void {
+
+        if ($scenario === Scenario::COLLISION) {
+            $this->ctaSection->renderCollision($collisions);
+            return;
+        }
+
+        $this->ctaSection->render($scenario, $action, $hasBlockers);
+    }
+
+    /** @param list<string> $collisions */
+    private function renderBanner(bool $hasBlockers, DetectionResult $detection, array $collisions): void
     {
         if ($this->hasAlertCondition($detection)) {
             $this->renderAlertBanner();
+            return;
+        }
+
+        if ($collisions !== []) {
+            $this->renderCollisionBanner();
             return;
         }
 
@@ -146,6 +187,20 @@ class ToolsPage
         <?php
     }
 
+    private function renderCollisionBanner(): void
+    {
+        $bold = __('Incompatible plugin detected.', 'paypal-payments-upgrade-readiness-tool');
+        $body = __(
+            'One or more active plugins are known to conflict with PayPal Payments. Contact support before proceeding.',
+            'paypal-payments-upgrade-readiness-tool'
+        );
+        ?>
+        <div class="ppcp-banner ppcp-banner--warning" role="alert">
+            <p><strong><?= esc_html($bold) ?></strong> <?= esc_html($body) ?></p>
+        </div>
+        <?php
+    }
+
     private function renderAlertBanner(): void
     {
         $text = __(
@@ -174,11 +229,6 @@ class ToolsPage
             }
         ));
 
-        if (count($legacyKeys) > 1) {
-            return true;
-        }
-
-        return function_exists('is_plugin_active')
-            && is_plugin_active('woocommerce-subscriptions/woocommerce-subscriptions.php');
+        return count($legacyKeys) > 1;
     }
 }

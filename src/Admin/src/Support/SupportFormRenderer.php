@@ -7,39 +7,26 @@ namespace WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Support;
 class SupportFormRenderer
 {
     private string $formId;
-    private string $result;
+    private ?string $result = null;
 
     public function __construct(string $formId)
     {
         $this->formId = $formId;
-        $userId = get_current_user_id();
-        $sharedKey = 'ppcp_support_result_' . $userId;
-        $perFormKey = $sharedKey . '_' . $this->formId;
-
-        if (get_transient($sharedKey) === 'contact_sent') {
-            $this->result = 'contact_sent';
-            return;
-        }
-
-        $this->result = (string) get_transient($perFormKey);
-        if ($this->result === 'contact_failed') {
-            delete_transient($perFormKey);
-        }
     }
 
     public function hasSent(): bool
     {
-        return $this->result === 'contact_sent';
+        return $this->result() === 'contact_sent';
     }
 
     public function render(): void
     {
-        if ($this->result === 'contact_sent') {
+        if ($this->result() === 'contact_sent') {
             $this->renderSent();
             return;
         }
 
-        $failed = $this->result === 'contact_failed';
+        $failed = $this->result() === 'contact_failed';
         $actionUrl = admin_url('admin-post.php');
         $adminEmail = (string) get_option('admin_email', '');
         $triggerText = __('contact support', 'paypal-payments-upgrade-readiness-tool');
@@ -66,6 +53,29 @@ class SupportFormRenderer
             </div>
         </details>
         <?php
+    }
+
+    private function result(): string
+    {
+        if ($this->result !== null) {
+            return $this->result;
+        }
+
+        $userId = get_current_user_id();
+        $sharedKey = 'ppcp_support_result_' . $userId;
+        $perFormKey = $sharedKey . '_' . $this->formId;
+
+        if (get_transient($sharedKey) === 'contact_sent') {
+            $this->result = 'contact_sent';
+            return $this->result;
+        }
+
+        $this->result = (string) get_transient($perFormKey);
+        if ($this->result === 'contact_failed') {
+            delete_transient($perFormKey);
+        }
+
+        return $this->result;
     }
 
     private function renderFormFields(string $adminEmail): void

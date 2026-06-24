@@ -31,6 +31,15 @@ class ContactController
         $formId = sanitize_key(
             wp_unslash(isset($_POST['ppcp_form_id']) ? (string) $_POST['ppcp_form_id'] : '')
         );
+
+        $consent = sanitize_text_field(
+            wp_unslash(isset($_POST['ppcp_consent']) ? (string) $_POST['ppcp_consent'] : '')
+        );
+        if ($consent !== '1') {
+            wp_safe_redirect(admin_url('tools.php?page=paypal-ppcp-upgrade-readiness'));
+            exit;
+        }
+
         $replyTo = sanitize_email(
             wp_unslash(isset($_POST['ppcp_reply_email']) ? (string) $_POST['ppcp_reply_email'] : '')
         );

@@ -47,7 +47,6 @@ class SupportFormRenderer
             'Where should we send the reply?',
             'paypal-payments-upgrade-readiness-tool'
         );
-        $sendLabel = __('Send', 'paypal-payments-upgrade-readiness-tool');
         ?>
         <details class="ppcp-support"<?= $failed ? ' open' : '' ?>>
             <summary class="ppcp-support__trigger"><?= esc_html($triggerText) ?></summary>
@@ -62,20 +61,36 @@ class SupportFormRenderer
                     <label class="ppcp-support__label">
                         <?= esc_html($labelText) ?>
                     </label>
-                    <div class="ppcp-support__fields">
-                        <input
-                            type="email"
-                            name="ppcp_reply_email"
-                            value="<?= esc_attr($adminEmail) ?>"
-                            class="ppcp-support__email"
-                        >
-                        <button type="submit" class="ppcp-btn ppcp-btn--outline">
-                            <?= esc_html($sendLabel) ?>
-                        </button>
-                    </div>
+                    <?php $this->renderFormFields($adminEmail); ?>
                 </form>
             </div>
         </details>
+        <?php
+    }
+
+    private function renderFormFields(string $adminEmail): void
+    {
+        $sendLabel = __('Send', 'paypal-payments-upgrade-readiness-tool');
+        $consentLabel = __(
+            'I agree to sharing my system status report with support.',
+            'paypal-payments-upgrade-readiness-tool'
+        );
+        ?>
+        <div class="ppcp-support__fields">
+            <input
+                type="email"
+                name="ppcp_reply_email"
+                value="<?= esc_attr($adminEmail) ?>"
+                class="ppcp-support__email"
+            >
+            <label class="ppcp-support__consent">
+                <input type="checkbox" name="ppcp_consent" value="1" required>
+                <?= esc_html($consentLabel) ?>
+            </label>
+            <button type="submit" class="ppcp-btn ppcp-btn--outline">
+                <?= esc_html($sendLabel) ?>
+            </button>
+        </div>
         <?php
     }
 

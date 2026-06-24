@@ -116,13 +116,13 @@ class AdminModule implements ServiceModule, ExecutableModule
         );
 
         /**
-         * Prepends a "Settings" link to this plugin's row on the Plugins screen.
+         * Prepends an "Upgrade Assistant" link to this plugin's row on the Plugins screen.
          */
         add_filter(
             'plugin_action_links_' . $basename,
             static function (array $links): array {
                 $url = admin_url('tools.php?page=paypal-ppcp-upgrade-readiness');
-                $label = __('Settings', 'paypal-payments-upgrade-readiness-tool');
+                $label = __('Upgrade Assistant', 'paypal-payments-upgrade-readiness-tool');
                 $link = '<a href="' . esc_url($url) . '">' . esc_html($label) . '</a>';
                 return array_merge(['settings' => $link], $links);
             }

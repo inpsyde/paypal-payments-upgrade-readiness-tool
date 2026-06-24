@@ -6,6 +6,7 @@ namespace WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration;
 
 use Inpsyde\Modularity\Module\ModuleClassNameIdTrait;
 use Inpsyde\Modularity\Module\ServiceModule;
+use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Collision\CollisionDetector;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Detector\Legacy\PayPalProDetector;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Detector\Legacy\PpecDetector;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Detector\Legacy\WpsDetector;
@@ -32,6 +33,8 @@ class IntegrationModule implements ServiceModule
             },
 
             ScenarioResolver::class => static fn (): ScenarioResolver => new ScenarioResolver(),
+
+            CollisionDetector::class => static fn (): CollisionDetector => CollisionDetector::create(),
         ];
     }
 }

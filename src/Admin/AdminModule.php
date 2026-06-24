@@ -18,6 +18,7 @@ use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Support\ContactControl
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Support\SnapshotBuilder;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Support\SupportFormRenderer;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Environment\CompatibilityChecker;
+use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Collision\CollisionDetector;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\LegacyIntegrationDetector;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\ScenarioResolver;
 
@@ -67,6 +68,7 @@ class AdminModule implements ServiceModule, ExecutableModule
                 return new ToolsPage(
                     $c->get(LegacyIntegrationDetector::class),
                     $c->get(ScenarioResolver::class),
+                    $c->get(CollisionDetector::class),
                     $c->get(EnvironmentSection::class),
                     $c->get(IntegrationSection::class),
                     $c->get(CtaSection::class)

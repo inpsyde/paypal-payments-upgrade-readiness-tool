@@ -434,6 +434,11 @@ $color-amber-bg:      rgba(240, 184, 73, 0.1);
         &:focus {
             background: $color-blue-bg;
         }
+
+        &:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
     }
 }
 
@@ -491,6 +496,23 @@ $color-amber-bg:      rgba(240, 184, 73, 0.1);
     border: 1px solid #949494;
     border-radius: 2px;
     box-sizing: border-box;
+}
+
+.ppcp-support__consent {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    line-height: 16px;
+    color: $color-text;
+    margin-bottom: 6px;
+    cursor: pointer;
+
+    input[type="checkbox"] {
+        flex-shrink: 0;
+        cursor: pointer;
+        margin: 0;
+    }
 }
 
 .ppcp-support__error {

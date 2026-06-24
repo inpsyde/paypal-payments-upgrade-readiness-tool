@@ -76,6 +76,10 @@ class SupportFormRenderer
             'paypal-payments-upgrade-readiness-tool'
         );
         ?>
+        <label class="ppcp-support__consent">
+            <input type="checkbox" name="ppcp_consent" value="1" required>
+            <?= esc_html($consentLabel) ?>
+        </label>
         <div class="ppcp-support__fields">
             <input
                 type="email"
@@ -83,10 +87,6 @@ class SupportFormRenderer
                 value="<?= esc_attr($adminEmail) ?>"
                 class="ppcp-support__email"
             >
-            <label class="ppcp-support__consent">
-                <input type="checkbox" name="ppcp_consent" value="1" required>
-                <?= esc_html($consentLabel) ?>
-            </label>
             <button type="submit" class="ppcp-btn ppcp-btn--outline">
                 <?= esc_html($sendLabel) ?>
             </button>

@@ -8,7 +8,6 @@ final class SupportConfig
 {
     public static function recipientEmail(): string
     {
-        // TODO: replace with official support address before release.
-        return 'n.zakarian@syde.com';
+        return 'paypal-upgrade@syde.com';
     }
 }

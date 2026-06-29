@@ -6,6 +6,7 @@ namespace WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Section;
 
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Collision\CollisionDetector;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\DetectionResult;
+use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Detector\Pcp\OnboardedPcpDetector;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\LegacyIntegrationDetector;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Scenario;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\ScenarioResolver;
@@ -60,6 +61,15 @@ class ToolsPage
         $action = (string) get_transient($actionKey);
         if ($action !== '') {
             delete_transient($actionKey);
+        }
+
+        // The cached detectors were created during plugins_loaded before PCP's init hook
+        // updated woocommerce-ppcp-version. Re-check at render time when options are current.
+        if (
+            $action === 'updated' && $scenario !== Scenario::ONBOARDED
+            && OnboardedPcpDetector::create()->isActive()
+        ) {
+            $scenario = Scenario::ONBOARDED;
         }
 
         $collapsed = in_array($action, ['installed', 'updated'], true);

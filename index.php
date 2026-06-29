@@ -6,7 +6,7 @@
  * Plugin Name:       PayPal Payments Upgrade Readiness Tool
  * Plugin URI:        https://syde.com
  * Description:       Guides merchants upgrading from legacy PayPal to WooCommerce PayPal Payments.
- * Version: 1.0.0
+ * Version: 0.0.0+develop.c187ad9
  * Author:            Syde GmbH
  * Author URI:        https://syde.com/
  * Update URI:        false

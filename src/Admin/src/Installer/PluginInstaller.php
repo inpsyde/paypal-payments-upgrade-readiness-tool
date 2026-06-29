@@ -47,6 +47,10 @@ class PluginInstaller
     {
         $result = $this->upgrader->upgrade(self::PLUGIN_FILE);
 
-        return !is_wp_error($result) && $result === true;
+        if (is_wp_error($result) || $result !== true) {
+            return false;
+        }
+
+        return !is_wp_error(activate_plugin(self::PLUGIN_FILE));
     }
 }

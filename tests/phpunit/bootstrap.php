@@ -25,4 +25,32 @@ require_once "{$vendorPath}/autoload.php";
 
 unset($libraryPath, $vendorPath);
 
+if (!class_exists(\WP_Error::class)) {
+    // phpcs:ignore
+    class WP_Error {}
+}
+
+if (!class_exists(\WP_Upgrader::class)) {
+    // phpcs:ignore
+    class WP_Upgrader {}
+}
+
+if (!class_exists(\Plugin_Upgrader::class)) {
+    // phpcs:ignore
+    class Plugin_Upgrader extends WP_Upgrader
+    {
+        /**
+         * @param mixed[] $args
+         * @return mixed
+         */
+        // phpcs:ignore Syde.Functions.ReturnTypeDeclaration.NoReturnType
+        public function upgrade(string $plugin, array $args = [])
+        {
+            return null;
+        }
+
+    // phpcs:ignore Squiz.Classes.ClassDeclaration.SpaceBeforeCloseBrace,Squiz.Classes.ClassDeclaration.NewlinesAfterCloseBrace
+    }
+}
+
 //phpcs:enable

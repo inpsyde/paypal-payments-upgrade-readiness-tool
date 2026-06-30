@@ -115,7 +115,7 @@ class IntegrationSection
     private function renderCollisionRow(string $name): void
     {
         $status = __(
-            'Incompatible with PayPal Payments',
+            'Incompatible with WooCommerce PayPal Payments',
             'paypal-payments-upgrade-readiness-tool'
         );
         $conflictLabel = __('Conflict', 'paypal-payments-upgrade-readiness-tool');
@@ -168,7 +168,7 @@ class IntegrationSection
         }
 
         return __(
-            'Active — will be replaced by PayPal Payments',
+            'Active — will be replaced by WooCommerce PayPal Payments',
             'paypal-payments-upgrade-readiness-tool'
         );
     }

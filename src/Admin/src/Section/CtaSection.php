@@ -51,7 +51,7 @@ class CtaSection
             ? __('Incompatible plugin detected', 'paypal-payments-upgrade-readiness-tool')
             : __('Incompatible plugins detected', 'paypal-payments-upgrade-readiness-tool');
         $body = __(
-            'One or more active plugins are known to conflict with PayPal Payments. Contact support before proceeding to ensure a smooth and safe installation.',
+            'One or more active plugins are known to conflict with WooCommerce PayPal Payments. Contact support before proceeding to ensure a smooth and safe installation.',
             'paypal-payments-upgrade-readiness-tool'
         );
         $footerPre = __(
@@ -89,7 +89,7 @@ class CtaSection
             'paypal-payments-upgrade-readiness-tool'
         );
         $body1 = __(
-            "PayPal Payments is connected and running.",
+            "WooCommerce PayPal Payments is connected and running.",
             'paypal-payments-upgrade-readiness-tool'
         );
         $body2 = __(
@@ -130,7 +130,7 @@ class CtaSection
     private function renderInstall(): void
     {
         $heading = __(
-            'Install the PayPal Payments plugin',
+            'Install the WooCommerce PayPal Payments plugin',
             'paypal-payments-upgrade-readiness-tool'
         );
         $body = __(
@@ -209,7 +209,7 @@ class CtaSection
     private function renderNeedsOnboarding(): void
     {
         $heading = __(
-            'The PayPal Payments plugin is installed',
+            'The WooCommerce PayPal Payments plugin is installed',
             'paypal-payments-upgrade-readiness-tool'
         );
         $body = __(
@@ -223,7 +223,7 @@ class CtaSection
     {
         $heading = $action === 'installed'
             ? __(
-                'The PayPal Payments plugin is successfully installed',
+                'The WooCommerce PayPal Payments plugin is successfully installed',
                 'paypal-payments-upgrade-readiness-tool'
             )
             : __(
@@ -272,11 +272,11 @@ class CtaSection
     private function renderLocked(): void
     {
         $heading = __(
-            'Install the PayPal Payments plugin',
+            'Install the WooCommerce PayPal Payments plugin',
             'paypal-payments-upgrade-readiness-tool'
         );
         $body = __(
-            'Complete step 1 first. Once your environment is updated, this step will unlock and you\'ll be able to install PayPal Payments in one click.',
+            'Complete step 1 first. Once your environment is updated, this step will unlock and you\'ll be able to install WooCommerce PayPal Payments in one click.',
             'paypal-payments-upgrade-readiness-tool'
         );
         $btnLabel = __(
@@ -311,7 +311,7 @@ class CtaSection
 
         $heading = $action === 'install_failed'
             ? __(
-                'Install the PayPal Payments plugin',
+                'Install the WooCommerce PayPal Payments plugin',
                 'paypal-payments-upgrade-readiness-tool'
             )
             : __(

@@ -108,6 +108,7 @@ class AdminModule implements ServiceModule, ExecutableModule
                 if ($hookSuffix !== 'tools_page_paypal-ppcp-upgrade-readiness') {
                     return;
                 }
+                add_thickbox();
                 wp_enqueue_style(
                     'ppcp-upgrade-tools',
                     $pluginUrl . 'assets/css/index.css',

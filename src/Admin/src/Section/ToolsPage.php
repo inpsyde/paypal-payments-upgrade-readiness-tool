@@ -76,17 +76,32 @@ class ToolsPage
         $hasBlockers = $this->envSection->hasBlockers();
 
         $title = __(
-            'PayPal Payments Upgrade Readiness Tool',
+            'WooCommerce PayPal Payments Upgrade Readiness Tool',
             'paypal-payments-upgrade-readiness-tool'
         );
-        $subtitle = __(
-            "Check your site's status before installing the new PayPal plugin.",
+        $pluginPageUrl = admin_url(
+            'plugin-install.php?tab=plugin-information'
+            . '&plugin=woocommerce-paypal-payments&TB_iframe=true&width=772&height=826'
+        );
+        $pluginName = esc_html__(
+            'WooCommerce PayPal Payments plugin',
             'paypal-payments-upgrade-readiness-tool'
+        );
+        $pluginLink = '<a href="' . esc_url($pluginPageUrl)
+            . '" class="thickbox open-plugin-details-modal">'
+            . $pluginName . '</a>';
+        $subtitle = sprintf(
+            /* translators: %s: WooCommerce PayPal Payments plugin name as a link */
+            __(
+                "Check your site's status before installing the new %s.",
+                'paypal-payments-upgrade-readiness-tool'
+            ),
+            $pluginLink
         );
         ?>
         <div class="wrap ppcp-wrap">
             <h1 class="wp-heading-inline"><?= esc_html($title) ?></h1>
-            <p class="ppcp-subtitle"><?= esc_html($subtitle) ?></p>
+            <p class="ppcp-subtitle"><?= wp_kses_post($subtitle) ?></p>
             <?php
             $this->renderContent($scenario, $action, $hasBlockers, $detection, $collapsed, $collisions);
             ?>
@@ -201,7 +216,7 @@ class ToolsPage
     {
         $bold = __('Incompatible plugin detected.', 'paypal-payments-upgrade-readiness-tool');
         $body = __(
-            'One or more active plugins are known to conflict with PayPal Payments. Contact support before proceeding.',
+            'One or more active plugins are known to conflict with WooCommerce PayPal Payments. Contact support before proceeding.',
             'paypal-payments-upgrade-readiness-tool'
         );
         ?>

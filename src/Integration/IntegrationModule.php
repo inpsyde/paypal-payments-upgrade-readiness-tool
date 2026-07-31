@@ -13,6 +13,7 @@ use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Detector\Legacy\
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Detector\Pcp\CurrentPcpDetector;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Detector\Pcp\OnboardedPcpDetector;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Detector\Pcp\PcpDetector;
+use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Recommendation\RecommendationDetector;
 
 class IntegrationModule implements ServiceModule
 {
@@ -35,6 +36,9 @@ class IntegrationModule implements ServiceModule
             ScenarioResolver::class => static fn (): ScenarioResolver => new ScenarioResolver(),
 
             CollisionDetector::class => static fn (): CollisionDetector => CollisionDetector::create(),
+
+            RecommendationDetector::class => static fn (): RecommendationDetector =>
+                RecommendationDetector::create(),
         ];
     }
 }

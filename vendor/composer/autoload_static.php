@@ -105,6 +105,8 @@ class ComposerStaticInit8145cfc44360f90f9aacecb1d90f9b15
         'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Integration\\IntegrationConfig' => __DIR__ . '/../..' . '/src/Integration/src/IntegrationConfig.php',
         'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Integration\\IntegrationModule' => __DIR__ . '/../..' . '/src/Integration/IntegrationModule.php',
         'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Integration\\LegacyIntegrationDetector' => __DIR__ . '/../..' . '/src/Integration/src/LegacyIntegrationDetector.php',
+        'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Integration\\Recommendation\\RecommendationConfig' => __DIR__ . '/../..' . '/src/Integration/src/Recommendation/RecommendationConfig.php',
+        'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Integration\\Recommendation\\RecommendationDetector' => __DIR__ . '/../..' . '/src/Integration/src/Recommendation/RecommendationDetector.php',
         'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Integration\\Scenario' => __DIR__ . '/../..' . '/src/Integration/src/Scenario.php',
         'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Integration\\ScenarioResolver' => __DIR__ . '/../..' . '/src/Integration/src/ScenarioResolver.php',
         'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\UpgradeReadinessToolModule' => __DIR__ . '/../..' . '/src/UpgradeReadinessToolModule.php',

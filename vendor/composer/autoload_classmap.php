@@ -56,6 +56,8 @@ return array(
     'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Integration\\IntegrationConfig' => $baseDir . '/src/Integration/src/IntegrationConfig.php',
     'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Integration\\IntegrationModule' => $baseDir . '/src/Integration/IntegrationModule.php',
     'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Integration\\LegacyIntegrationDetector' => $baseDir . '/src/Integration/src/LegacyIntegrationDetector.php',
+    'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Integration\\Recommendation\\RecommendationConfig' => $baseDir . '/src/Integration/src/Recommendation/RecommendationConfig.php',
+    'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Integration\\Recommendation\\RecommendationDetector' => $baseDir . '/src/Integration/src/Recommendation/RecommendationDetector.php',
     'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Integration\\Scenario' => $baseDir . '/src/Integration/src/Scenario.php',
     'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\Integration\\ScenarioResolver' => $baseDir . '/src/Integration/src/ScenarioResolver.php',
     'WooCommerce\\PayPalCommerce\\UpgradeReadinessTool\\UpgradeReadinessToolModule' => $baseDir . '/src/UpgradeReadinessToolModule.php',

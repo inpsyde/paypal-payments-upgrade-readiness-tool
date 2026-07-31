@@ -19,9 +19,15 @@ class IntegrationSection
 
     /**
      * @param list<string> $collisions
+     * @param list<string> $recommendations
      */
-    public function render(DetectionResult $detection, bool $collapsed = false, array $collisions = []): void
-    {
+    public function render(
+        DetectionResult $detection,
+        bool $collapsed = false,
+        array $collisions = [],
+        array $recommendations = []
+    ): void {
+
         $heading = __('Your current PayPal setup', 'paypal-payments-upgrade-readiness-tool');
         $displayIntegrations = $this->displayIntegrations($detection);
         ?>
@@ -33,6 +39,7 @@ class IntegrationSection
             <div class="ppcp-card__rows">
                 <?php $this->renderIntegrationRows($displayIntegrations); ?>
                 <?php $this->renderCollisionRows($collisions); ?>
+                <?php $this->renderRecommendationRows($recommendations); ?>
             </div>
             <?php $this->renderFooter(); ?>
         </details>
@@ -132,6 +139,43 @@ class IntegrationSection
                 <span class="ppcp-status-pill ppcp-status-pill--error">
                     <span class="ppcp-status-dot ppcp-status-dot--error" aria-hidden="true"></span>
                     <span><?= esc_html($conflictLabel) ?></span>
+                </span>
+            </div>
+        </div>
+        <?php
+    }
+
+    /** @param list<string> $recommendations */
+    private function renderRecommendationRows(array $recommendations): void
+    {
+        foreach ($recommendations as $name) {
+            $this->renderRecommendationRow($name);
+        }
+    }
+
+    private function renderRecommendationRow(string $name): void
+    {
+        $status = __(
+            'Supported — we recommend contacting support if you need help migrating your subscriptions.',
+            'paypal-payments-upgrade-readiness-tool'
+        );
+        $reviewLabel = __('Review recommended', 'paypal-payments-upgrade-readiness-tool');
+        ?>
+        <div class="ppcp-card__row">
+            <div class="ppcp-card__row-left">
+                <span class="ppcp-row-icon ppcp-row-icon--warning" aria-hidden="true"></span>
+                <div class="ppcp-row-text">
+                    <span class="ppcp-row-label"><?= esc_html($name) ?></span>
+                    <span class="ppcp-row-desc"><?= esc_html($status) ?></span>
+                </div>
+            </div>
+            <div class="ppcp-card__row-right">
+                <span class="ppcp-status-pill ppcp-status-pill--warning">
+                    <span
+                        class="ppcp-status-dot ppcp-status-dot--warning"
+                        aria-hidden="true"
+                    ></span>
+                    <span><?= esc_html($reviewLabel) ?></span>
                 </span>
             </div>
         </div>

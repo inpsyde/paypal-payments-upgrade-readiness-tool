@@ -8,6 +8,7 @@ use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Collision\Collis
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\DetectionResult;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Detector\Pcp\OnboardedPcpDetector;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\LegacyIntegrationDetector;
+use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Recommendation\RecommendationDetector;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Scenario;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\ScenarioResolver;
 
@@ -16,6 +17,7 @@ class ToolsPage
     private LegacyIntegrationDetector $detector;
     private ScenarioResolver $resolver;
     private CollisionDetector $collisionDetector;
+    private RecommendationDetector $recommendationDetector;
     private EnvironmentSection $envSection;
     private IntegrationSection $integrationSection;
     private CtaSection $ctaSection;
@@ -24,6 +26,7 @@ class ToolsPage
         LegacyIntegrationDetector $detector,
         ScenarioResolver $resolver,
         CollisionDetector $collisionDetector,
+        RecommendationDetector $recommendationDetector,
         EnvironmentSection $envSection,
         IntegrationSection $integrationSection,
         CtaSection $ctaSection
@@ -32,6 +35,7 @@ class ToolsPage
         $this->detector = $detector;
         $this->resolver = $resolver;
         $this->collisionDetector = $collisionDetector;
+        $this->recommendationDetector = $recommendationDetector;
         $this->envSection = $envSection;
         $this->integrationSection = $integrationSection;
         $this->ctaSection = $ctaSection;
@@ -55,6 +59,7 @@ class ToolsPage
     {
         $detection = $this->detector->detect();
         $collisions = $this->collisionDetector->detect();
+        $recommendations = $this->recommendationDetector->detect();
         $scenario = $this->resolveScenario($detection, $collisions);
 
         $actionKey = 'ppcp_upgrade_result_' . get_current_user_id();
@@ -74,7 +79,26 @@ class ToolsPage
 
         $collapsed = in_array($action, ['installed', 'updated'], true);
         $hasBlockers = $this->envSection->hasBlockers();
+        ?>
+        <div class="wrap ppcp-wrap">
+            <?php $this->renderHeader(); ?>
+            <?php
+            $this->renderContent(
+                $scenario,
+                $action,
+                $hasBlockers,
+                $detection,
+                $collapsed,
+                $collisions,
+                $recommendations
+            );
+            ?>
+        </div>
+        <?php
+    }
 
+    private function renderHeader(): void
+    {
         $title = __(
             'WooCommerce PayPal Payments Upgrade Readiness Tool',
             'paypal-payments-upgrade-readiness-tool'
@@ -99,13 +123,8 @@ class ToolsPage
             $pluginLink
         );
         ?>
-        <div class="wrap ppcp-wrap">
-            <h1 class="wp-heading-inline"><?= esc_html($title) ?></h1>
-            <p class="ppcp-subtitle"><?= wp_kses_post($subtitle) ?></p>
-            <?php
-            $this->renderContent($scenario, $action, $hasBlockers, $detection, $collapsed, $collisions);
-            ?>
-        </div>
+        <h1 class="wp-heading-inline"><?= esc_html($title) ?></h1>
+        <p class="ppcp-subtitle"><?= wp_kses_post($subtitle) ?></p>
         <?php
     }
 
@@ -119,14 +138,18 @@ class ToolsPage
         return $scenario;
     }
 
-    /** @param list<string> $collisions */
+    /**
+     * @param list<string> $collisions
+     * @param list<string> $recommendations
+     */
     private function renderContent(
         string $scenario,
         string $action,
         bool $hasBlockers,
         DetectionResult $detection,
         bool $collapsed,
-        array $collisions
+        array $collisions,
+        array $recommendations
     ): void {
 
         if ($scenario === Scenario::ONBOARDED) {
@@ -134,11 +157,13 @@ class ToolsPage
             return;
         }
 
-        $this->renderBanner($hasBlockers, $detection, $collisions);
+        $this->renderBanner($hasBlockers, $detection, $collisions, $recommendations);
         ?>
         <div class="ppcp-cards">
             <?php $this->envSection->render($collapsed); ?>
-            <?php $this->integrationSection->render($detection, $collapsed, $collisions); ?>
+            <?php
+            $this->integrationSection->render($detection, $collapsed, $collisions, $recommendations);
+            ?>
             <?php $this->renderCtaCard($scenario, $action, $hasBlockers, $collisions); ?>
         </div>
         <?php
@@ -160,13 +185,16 @@ class ToolsPage
         $this->ctaSection->render($scenario, $action, $hasBlockers);
     }
 
-    /** @param list<string> $collisions */
-    private function renderBanner(bool $hasBlockers, DetectionResult $detection, array $collisions): void
-    {
-        if ($this->hasAlertCondition($detection)) {
-            $this->renderAlertBanner();
-            return;
-        }
+    /**
+     * @param list<string> $collisions
+     * @param list<string> $recommendations
+     */
+    private function renderBanner(
+        bool $hasBlockers,
+        DetectionResult $detection,
+        array $collisions,
+        array $recommendations
+    ): void {
 
         if ($collisions !== []) {
             $this->renderCollisionBanner();
@@ -175,6 +203,11 @@ class ToolsPage
 
         if ($hasBlockers) {
             $this->renderErrorBanner();
+            return;
+        }
+
+        if ($this->hasAlertCondition($detection) || $recommendations !== []) {
+            $this->renderRecommendationBanner();
             return;
         }
 
@@ -226,10 +259,10 @@ class ToolsPage
         <?php
     }
 
-    private function renderAlertBanner(): void
+    private function renderRecommendationBanner(): void
     {
         $text = __(
-            "Your setup needs a little extra care. We found multiple PayPal integrations and active subscriptions. We recommend checking with our support team before proceeding — they'll make sure everything goes smoothly.",
+            "Your setup needs a little extra care. We recommend checking with our support team before proceeding — they'll make sure everything goes smoothly. You can still complete the upgrade yourself.",
             'paypal-payments-upgrade-readiness-tool'
         );
         $contactLabel = __('Contact support', 'paypal-payments-upgrade-readiness-tool');

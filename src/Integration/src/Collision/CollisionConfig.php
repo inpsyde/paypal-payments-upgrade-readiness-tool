@@ -33,11 +33,6 @@ final class CollisionConfig
                 'signal_type' => 'class',
                 'signal' => 'THWMSCF_Multistep_Checkout',
             ],
-            [
-                'name' => 'WooCommerce Subscriptions',
-                'signal_type' => 'class',
-                'signal' => 'WC_Subscriptions',
-            ],
             ['name' => 'CartFlows', 'signal_type' => 'class', 'signal' => 'Cartflows_Loader'],
             [
                 'name' => 'FunnelKit Funnel Builder',

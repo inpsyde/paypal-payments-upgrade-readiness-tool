@@ -20,6 +20,7 @@ use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Admin\Support\SupportFormRen
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Environment\CompatibilityChecker;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Collision\CollisionDetector;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\LegacyIntegrationDetector;
+use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\Recommendation\RecommendationDetector;
 use WooCommerce\PayPalCommerce\UpgradeReadinessTool\Integration\ScenarioResolver;
 
 class AdminModule implements ServiceModule, ExecutableModule
@@ -69,6 +70,7 @@ class AdminModule implements ServiceModule, ExecutableModule
                     $c->get(LegacyIntegrationDetector::class),
                     $c->get(ScenarioResolver::class),
                     $c->get(CollisionDetector::class),
+                    $c->get(RecommendationDetector::class),
                     $c->get(EnvironmentSection::class),
                     $c->get(IntegrationSection::class),
                     $c->get(CtaSection::class)

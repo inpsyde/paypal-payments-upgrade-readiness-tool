@@ -255,6 +255,14 @@ $color-amber-bg:      rgba(240, 184, 73, 0.1);
             content: '✕';
         }
     }
+
+    &--warning {
+        color: $color-amber;
+
+        &::after {
+            content: '!';
+        }
+    }
 }
 
 .ppcp-row-text {
@@ -298,6 +306,11 @@ $color-amber-bg:      rgba(240, 184, 73, 0.1);
         background: $color-red-bg;
         color: $color-red;
     }
+
+    &--warning {
+        background: $color-amber-bg;
+        color: $color-amber;
+    }
 }
 
 .ppcp-status-dot {
@@ -313,6 +326,10 @@ $color-amber-bg:      rgba(240, 184, 73, 0.1);
 
     &--error {
         background: $color-red;
+    }
+
+    &--warning {
+        background: $color-amber;
     }
 }
 
